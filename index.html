@@ -724,7 +724,7 @@ function startCBTpick(){
   const opts=ROUNDS.map((e,i)=>`<option value="${i}">${e.title}</option>`).join("");
   const cls=fixMode();
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">CBT 모의고사</span>
     <h3 style="margin:10px 0 6px">회차 선택</h3>
@@ -811,7 +811,7 @@ function randomPick(){
   const subBoxes=subs.map(s=>`<label class="rsub"><input type="checkbox" class="subChk" value="${esc(s)}" checked> ${esc(s)} <span style="color:var(--muted)">(${counts[s]||0})</span></label>`).join("");
   const countOpts=[10,20,30,40,60,100].map(n=>`<option value="${n}"${n===20?" selected":""}>${n}문항</option>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">유형별 랜덤 테스트</span>
     <h3 style="margin:10px 0 6px">나만의 시험지 만들기</h3>
@@ -876,7 +876,7 @@ function weakPick(){
       <b>${esc(x.subj)}</b> <span style="color:var(--muted);font-size:12.5px">정답률 ${acc!=null?acc+'%':'–'} · 오답 ${x.wrong}</span></label>`;}).join("");
   const countOpts=[10,20,30,40,60].map(n=>`<option value="${n}"${n===20?" selected":""}>${n}문항</option>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">약점 집중 모드</span>
     <h3 style="margin:10px 0 6px">🎯 약점 분석</h3>
@@ -994,7 +994,7 @@ function criteriaOpen(){
     </div>`;}).join("");
   const totalMatched=CRITERIA.reduce((a,c)=>a+(idx[c.name]||[]).length,0);
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">출제기준 항목별 학습</span>
     <h3 style="margin:10px 0 6px">📋 출제기준 20개 항목</h3>
@@ -1084,7 +1084,7 @@ function rankOpen(){
       <div class="rs">${a}%</div><div class="rd">${d.correct}/${d.solved}</div></div>`;}).join("")
     || `<div class="empty" style="padding:14px">과목별 기록 없음</div>`;
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">랭킹 · 전적</span>
     <div style="text-align:center;padding:14px 0 6px">
@@ -1140,7 +1140,7 @@ function renderCalcList(){
       <div class="csub">${esc(c.f)}</div>
     </div>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">계산 문제 풀이</span>
     <h3 style="margin:10px 0 4px">🧮 계산 문제, 단계별로 함께 풀기</h3>
@@ -1159,7 +1159,7 @@ function calcShow(i){
   const cnt=(topicIndex()[c.crit]||[]).length;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="renderCalcList()">← 유형 목록</button>
+    <button class="back" onclick="renderCalcList()">← 뒤로</button>
     <span style="font-size:13px;color:#fde68a">${esc(c.s)} · ${CALC.i+1}/${CALC.list.length}</span>
   </div>
   <div class="card big" id="calcview">
@@ -1207,7 +1207,7 @@ function lessonOpen(){
       <div class="lbtns">${critBtns}</div>
     </div>`;}).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">차시별 수업 진행안</span>
     <h3 style="margin:10px 0 4px">📅 16차시 수업 계획</h3>
@@ -1257,7 +1257,7 @@ function renderConceptList(){
       <div class="ct">${esc(c.t)}</div>
     </div>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">그림 개념 사전</span>
     <h3 style="margin:10px 0 4px">🖼️ 그림으로 개념 잡기</h3>
@@ -1276,7 +1276,7 @@ function conceptShow(i){
   const cnt=c.crit?(topicIndex()[c.crit]||[]).length:0;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="renderConceptList()">← 그림 목록</button>
+    <button class="back" onclick="renderConceptList()">← 뒤로</button>
     <span style="font-size:13px;color:#fde68a">${esc(c.s)} · ${CON.i+1}/${CON.list.length}</span>
   </div>
   <div class="card big" id="conceptview">
@@ -1303,7 +1303,7 @@ document.addEventListener("keydown",e=>{
 let CLS=null;
 function classPick(){
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">수업 모드</span>
     <h3 style="margin:10px 0 6px">🏫 수업용 문제 풀이 (칠판·프로젝터)</h3>
@@ -1350,7 +1350,7 @@ function renderClass(){
   const q=CLS.qs[CLS.i],rev=CLS.revealed;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="classQuit()">← 나가기</button>
+    <button class="back" onclick="classQuit()">🏠 처음으로</button>
     <span style="font-size:13px;color:#fde68a">🏫 수업 모드 · ${esc(CLS.label)}</span>
   </div>
   <div class="card big" id="classview">
@@ -1412,7 +1412,7 @@ document.addEventListener("keydown",e=>{
 let TOG=null;
 function togPick(){
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">함께 풀기</span>
     <h3 style="margin:10px 0 6px">🤝 힌트 받으며 한 문제씩 같이 풀기</h3>
@@ -1513,7 +1513,7 @@ function togGo(d){
 function togEnd(){
   const rate=TOG.max?Math.round(TOG.score/TOG.max*100):0;
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">함께 풀기 · 결과</span>
     <div class="scorebig" style="color:var(--brand);margin-top:10px">${TOG.score}점</div>
@@ -1555,7 +1555,7 @@ function renderTheory(){
   const crit=THEORY2CRIT[p.topic]||null;
   const cnt=crit?(topicIndex()[crit]||[]).length:0;
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">핵심이론 요약</span>
     <div class="subjbar" style="margin-top:10px">
@@ -1618,7 +1618,7 @@ function bankPick(){
     subs.map(s=>`<option value="${esc(s)}">${esc(s)} (${counts[s]}제)</option>`).join("");
   const countOpts=[10,20,30,50,100].map(n=>`<option value="${n}"${n===20?" selected":""}>${n}문항</option>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">반복기출 500제</span>
     <h3 style="margin:10px 0 6px">🔥 시험에 반복 출제되는 엄선 500제</h3>
@@ -1671,7 +1671,7 @@ function renderCBT(){
   const answered=Object.keys(CBT.ans).length;
   app.innerHTML=`
   <div class="row" style="justify-content:space-between;color:#fff;margin-bottom:8px">
-    <button class="back" onclick="quitCBT()">← 나가기</button>
+    <button class="back" onclick="quitCBT()">🏠 처음으로</button>
     ${CBT.timed?`<span class="timer" id="timer">⏱ --:--</span>`:`<span class="timer" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">∞ 제한시간 없음</span>`}
   </div>
   <div class="card">
@@ -1703,7 +1703,7 @@ function renderCBT(){
   updateTimer();
 }
 function cbtGo(d){CBT.i=Math.min(CBT.exam.questions.length-1,Math.max(0,CBT.i+d));renderCBT();}
-function quitCBT(){if(confirm("시험을 종료하고 홈으로 이동할까요? (답안은 저장되지 않습니다)")){clearInterval(CBT.timer);CBT=null;home();}}
+function quitCBT(){if(confirm("시험을 끝내고 처음 화면으로 갈까요? (답안은 저장되지 않습니다)")){clearInterval(CBT.timer);CBT=null;home();}}
 function submitCBT(){
   const un=CBT.exam.questions.length-Object.keys(CBT.ans).length;
   if(un>0&&!(CBT.timed&&CBT.left<=0)&&!confirm(`아직 ${un}문제를 풀지 않았습니다. 제출할까요?`))return;
@@ -1736,7 +1736,7 @@ function resultCBT(correct,wrongList){
   const e=CBT.exam,total=e.questions.length;const score=Math.round(correct/total*100);
   const pass=score>=60;const color=pass?"var(--ok)":"var(--no)";
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">${e.title} · 결과</span>
     <div class="scorebig" style="color:${color};margin-top:10px">${score}점</div>
@@ -1822,7 +1822,7 @@ function submitTogether(){
 }
 function reviewCBT(){
   const list=CBT._wrong||[];
-  let html=`<button class="back" onclick="home()">← 홈</button><div class="card"><span class="pill">틀린 문제 해설</span>`;
+  let html=`<button class="back" onclick="home()">🏠 처음으로</button><div class="card"><span class="pill">틀린 문제 해설</span>`;
   if(!list.length)html+=`<div class="empty">틀린 문제가 없습니다. 완벽합니다! 🏆</div>`;
   list.forEach(q=>{
     const my=CBT.ans[q.no];
@@ -1849,7 +1849,7 @@ function studyPick(){
   const subOpts=`<option value="__all">전체 과목</option>`+subs.map(s=>`<option value="${s}">${s}</option>`).join("");
   const exOpts=`<option value="__all">전체 회차</option>`+EXAMS.map((e,i)=>`<option value="${i}">${e.title}</option>`).join("");
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <span class="pill">과목별 학습</span>
     <h3 style="margin:10px 0 6px">범위 선택</h3>
@@ -1906,7 +1906,7 @@ function wrongNote(){
   const w=LS.getWrong();
   const qs=w.map(x=>{const q=findQ(x.k,x.no);return q?{...q,_k:x.k}:null;}).filter(Boolean);
   if(!qs.length){
-    app.innerHTML=`<button class="back" onclick="home()">← 홈</button>
+    app.innerHTML=`<button class="back" onclick="home()">🏠 처음으로</button>
     <div class="card"><span class="pill">오답노트</span>
     <div class="empty">아직 저장된 오답이 없습니다.<br>CBT나 과목별 학습에서 틀린 문제가 자동으로 모입니다. 💪</div></div>`;return;}
   NOTE={qs,i:0,picked:null};renderNote();
@@ -1914,7 +1914,7 @@ function wrongNote(){
 function renderNote(){
   const q=NOTE.qs[NOTE.i],picked=NOTE.picked,done=picked!=null;
   app.innerHTML=`
-  <button class="back" onclick="home()">← 홈</button>
+  <button class="back" onclick="home()">🏠 처음으로</button>
   <div class="card">
     <div class="qhead"><span class="qno">오답 ${NOTE.i+1} / ${NOTE.qs.length}</span><span class="qsubj">${esc(q.subject)} · ${q._k}</span></div>
     <div class="qtext">${esc(q.q)}</div>
@@ -1971,6 +1971,7 @@ window.__bootExam=function(){
      그림은 새로 그리지 않고 data/concepts-*.js 의 SVG 를 제목으로 찾아 쓴다. -->
 <script src="lesson.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script>
 /* 선생님용 입구 — 🏫 수업 모드(문제 풀이용)는 그대로 두고, 개념 요점을 슬라이드로 연다. */
 (function(){
