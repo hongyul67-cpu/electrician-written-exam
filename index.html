@@ -5,6 +5,8 @@
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>전기기능사 필기 · 기출 마스터</title>
+<!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 홈에 단추가 보입니다 -->
+<script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <style>
   :root{
     --bg:#0f172a; --panel:#ffffff; --ink:#1e293b; --muted:#64748b;
@@ -325,6 +327,9 @@
   var mondayOf = function(d){ var x=new Date(d); x.setDate(x.getDate()-((x.getDay()+6)%7)); x.setHours(0,0,0,0); return x; };
   var $$ = function(id){ return document.getElementById(id); };
   var INFO=null;
+  /* 교사용 시험지 PDF(links/print-exam.js) 가 묻는다 — 교사로 열었나, 잠긴 그림 풀기 */
+  window.__peTeacher=function(){ return !!(INFO && INFO.role==='teacher'); };
+  window.__peImg=function(rel){ return CK ? imgUrl(rel) : Promise.resolve(''); };
 
   function say(t,c){ var m=$$('exlockMsg'); if(!m) return;
     m.innerHTML=t; m.style.color = c==='bad' ? '#dc2626' : (c==='ok' ? '#16a34a' : '#64748b'); }
@@ -474,6 +479,20 @@ window.__setExams=function(a){
   ROUNDS=EXAMS.filter(e=>!e.bank); BANKS=EXAMS.filter(e=>e.bank);
 };
 const NUM=["","①","②","③","④","⑤"];
+/* 교사용 시험지 PDF — 회차를 원본 번호 그대로 문제지·정답표·정답·해설지로 (links/print-exam.js) */
+if(window.PrintExam)PrintExam.attach({
+  tool:'전기기능사 필기', mount:'#pePrint',
+  isTeacher:()=>!!(window.__peTeacher&&window.__peTeacher()),
+  sets:()=>EXAMS.map((e,i)=>{const F=(typeof fmt==='function')?fmt:esc;
+    return {id:'e'+i,title:e.title,group:e.bank?'문제은행':'기출 회차',
+      items:e.questions.map(q=>({q:F(q.q),
+        o:q.choicesImg?q.choices.map(()=>'(그림 참고)'):q.choices.map(F),
+        a:q.answer-1,
+        e:(typeof explHTML==='function')?explHTML(q):F(q.explain),
+        img:q.img}))};}),
+  img:it=>window.__peImg?window.__peImg(it.img):'',
+  css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}'
+});
 const LS={
   wrongKey:"elecexam_wrong_v1", statKey:"elecexam_stat_v1",
   getWrong(){try{return JSON.parse(localStorage.getItem(this.wrongKey))||[]}catch(e){return[]}},
@@ -616,7 +635,9 @@ function gate(){
     <div class="row" style="margin-bottom:10px">반 <input id="inCls" placeholder="예: 2-3" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"></div>
     <div class="row">이름 <input id="inName" placeholder="예: 홍길동" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px"></div>
     <div class="navbtns" style="margin-top:16px"><span></span><button class="btn primary" onclick="doLogin()">시작 ▶</button></div>
+    <div id="pePrint"></div>
   </div>`;
+  if(window.PrintExam)PrintExam.refresh();   // 교사로 열었으면 이름 넣기 전에도 「시험지 PDF」
   const me=SYNC.me();if(me){$("#inCls").value=me.cls||"";$("#inName").value=me.name||"";}
   setTimeout(()=>{const el=$("#inName");if(el)el.focus();},50);
 }
@@ -716,7 +737,9 @@ function home(){
       <div class="chip">누적 정답률 <b>${acc}%</b> (${st.correct}/${st.solved})</div>
       <div class="chip">오답 <b>${wrong}</b>문제</div>
     </div>
+    <div id="pePrint"></div>
   </div>`;
+  if(window.PrintExam)PrintExam.refresh();
 }
 
 /* ---------------- CBT ---------------- */
