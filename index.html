@@ -8,6 +8,7 @@
 <!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 홈에 단추가 보입니다 -->
 <script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-home.js"></script>
 <style>
   :root{
     --bg:#0f172a; --panel:#ffffff; --ink:#1e293b; --muted:#64748b;
@@ -331,6 +332,8 @@
   /* 교사용 시험지 PDF(links/print-exam.js) 가 묻는다 — 교사로 열었나, 잠긴 그림 풀기 */
   window.__peTeacher=function(){ return !!(INFO && INFO.role==='teacher'); };
   window.__peImg=function(rel){ return CK ? imgUrl(rel) : Promise.resolve(''); };
+  /* 첫 화면(cbt-home.js) 교사 칸 — 교사로 열었으면 이번 주 학생 코드, 아니면 null */
+  window.__weekCodeNow=function(){ return (INFO && INFO.role==='teacher' && INFO.ms) ? weekCode(INFO.ms, mondayOf(new Date())) : Promise.resolve(null); };
 
   function say(t,c){ var m=$$('exlockMsg'); if(!m) return;
     m.innerHTML=t; m.style.color = c==='bad' ? '#dc2626' : (c==='ok' ? '#16a34a' : '#64748b'); }
@@ -628,6 +631,7 @@ function mergeRemote(r){if(!r||(r.found===false))return;
     LS.setStat({solved:r.stat.solved||0,correct:r.stat.correct||0,exams:r.stat.exams||ls.exams||0});}
 }
 function gate(){
+  if(window.CBTHome)return gateNew();   // 공용 첫 화면 틀. 못 불러오면 아래 예전 화면
   app.innerHTML=`
   <div class="card">
     <span class="pill">학습자 확인</span>
@@ -668,6 +672,7 @@ function explHTML(q){
 
 /* ---------------- HOME ---------------- */
 function home(){
+  if(window.CBTHome)return homeNew();   // 공용 첫 화면 틀. 못 불러오면 아래 예전 화면
   const st=LS.getStat(), wrong=LS.getWrong().length;
   const totalQ=EXAMS.reduce((a,e)=>a+e.questions.length,0);
   const acc=st.solved?Math.round(st.correct/st.solved*100):0;
@@ -743,6 +748,121 @@ function home(){
   if(window.PrintExam)PrintExam.refresh();
 }
 
+/* ---------------- 첫 화면 — 공용 틀 links/cbt-home.js ----------------
+   CBT 11개 도구가 같은 배치·같은 밝은 색(시험 화면과 같음)을 쓴다. 내용과 단추가 할 일만 여기서 넘긴다.
+   예전 첫 화면(home·gate 아래쪽)은 지우지 않는다 — 틀을 못 불러오면 그대로 쓴다.
+   첫 화면이 떠 있는 동안 .wrap(예전 머리·#app·바닥글)은 숨기고, 카드를 누르면 다시 보이게 한 뒤 예전 화면 함수를 부른다. */
+let MIX=null;   // 기출 회차 섞기 스위치. 처음엔 수업용 링크(?fix=)면 끔, 아니면 켬
+const HOME_TOOL={tool:"전기기능사 필기 · 기출 마스터",icon:"⚡",sub:"CBT 복원 기출로 실전처럼 · 해설·오답노트 포함"};
+function homeFrame(){const w=$(".wrap");if(w)w.style.display="none";app.innerHTML="";}
+function leaveHome(){if(window.CBTHome&&CBTHome.isOpen())CBTHome.hide();const w=$(".wrap");if(w)w.style.display="";window.scrollTo(0,0);}
+function homeGo(fn){return function(){leaveHome();fn();};}
+function openLock(){const L=document.getElementById("exlock");if(!L)return;
+  L.classList.remove("hidden");const m=document.getElementById("exlockMsg");if(m)m.innerHTML="";
+  const p=document.getElementById("exlockPw");if(p){p.value="";p.focus();}}
+function homeTeacher(){
+  return {html:'<div id="tWeekBox"></div>'+
+    '<div class="ch-row"><button type="button" class="ch-btn" data-ch="slides" id="tSlides">📽️ 수업 슬라이드 열기</button>'+
+    '<button type="button" class="ch-btn" data-ch="lesson" id="tLesson">📅 차시별 수업 진행안</button>'+
+    '<button type="button" class="ch-btn" data-ch="class" id="tClass">📝 기출 함께 풀기 (큰 화면)</button></div>'+
+    '<div class="ch-muted" style="margin-top:6px">이론 설명은 <b>수업 슬라이드</b>(요점 → 발문 → 퀴즈 → 정답), 문제 풀이는 <b>기출 함께 풀기</b>(생각시간 타이머 · 정답 공개 · 학생 번호 뽑기). '+
+    '<b>수업 진행안</b>은 16차시 계획 — 차시마다 학습목표 · 45분 진행순서 · 과제.</div>'+
+    '<div id="pePrint" style="margin-top:10px"></div>',
+   after(el){
+     el.querySelector("#tSlides").onclick=()=>{const b=document.getElementById("openBoard");if(b)b.click();};
+     el.querySelector("#tLesson").onclick=homeGo(lessonOpen);
+     el.querySelector("#tClass").onclick=homeGo(classPick);
+     if(window.__weekCodeNow)window.__weekCodeNow().then(c=>{const w=el.querySelector("#tWeekBox");if(!c||!w)return;
+       w.innerHTML='<div class="ch-muted">이번 주 학생 코드</div><div style="font-size:24px;font-weight:900;letter-spacing:.08em;margin:2px 0 10px">'+c.slice(0,4)+' '+c.slice(4)+'</div>';});
+   }};
+}
+const HOME_FOOT="합격 기준: 100점 만점 60점 이상 · 데이터 출처: 전기기능사 필기 CBT 기출복원문제";
+/* 이름 입력(동기화가 켜져 있고 아직 이름이 없을 때) */
+function gateNew(){
+  homeFrame();
+  const me=SYNC.me()||{};
+  CBTHome.render(Object.assign({},HOME_TOOL,{
+    sections:[{id:"who",type:"html",title:"👤 누구인지 알려주세요",desc:"진도·오답노트를 저장해 어느 기기에서든 이어서 학습할 수 있어요.",
+      html:'<div class="ch-row" style="margin-bottom:8px"><label style="width:3em">반</label><input class="ch-input" id="inCls" placeholder="예: 2-3" style="flex:1"></div>'+
+           '<div class="ch-row"><label style="width:3em">이름</label><input class="ch-input" id="inName" placeholder="예: 홍길동" style="flex:1"></div>'+
+           '<div class="ch-row" style="margin-top:12px;justify-content:flex-end"><button type="button" class="ch-btn pri" data-ch="login" id="inGo">시작 ▶</button></div>',
+      after(el){
+        el.querySelector("#inGo").onclick=doLogin;
+        el.querySelector("#inCls").value=me.cls||"";el.querySelector("#inName").value=me.name||"";
+        el.querySelector("#inName").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)doLogin();});
+        setTimeout(()=>{const n=el.querySelector("#inName");if(n)n.focus();},50);
+      }}],
+    teacher:homeTeacher(), foot:HOME_FOOT
+  }));
+  if(window.PrintExam)PrintExam.refresh();
+}
+/* 「CBT 모의고사」 카드 — 아래 회차 목록으로 내려가 가장 최근 연도를 편다(잠겨 있으면 코드 창) */
+function homeExam(){
+  if(!ROUNDS.length)return openLock();
+  const s=document.querySelector('[data-sec="rounds"]');if(!s)return;
+  const g=s.querySelector("details.ch-grp");if(g&&!s.querySelector("details.ch-grp[open]"))g.open=true;
+  s.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* 회차 하나를 연습(바로 채점)으로 — 섞기 스위치를 따른다 */
+function roundPractice(idx){
+  const e=MIX?mixExam(ROUNDS[idx],idx):ROUNDS[idx];
+  studyRun(e.questions.map(q=>({...q,_k:examKey(ROUNDS[idx])})),e.title,"home");
+}
+function homeNew(){
+  homeFrame();
+  if(MIX===null)MIX=!fixMode();
+  const st=LS.getStat(),wrong=LS.getWrong().length,acc=st.solved?Math.round(st.correct/st.solved*100):0;
+  const g=LS.getGame(),ti=tierInfo(g.xp),me=SYNC.me()||{};
+  const nQ=ROUNDS.reduce((a,e)=>a+e.questions.length,0),nB=BANKS.reduce((a,e)=>a+e.questions.length,0);
+  const modes=[   // 규약 6 — 배우기 → 연습 → 실전 → 오답
+    {id:"theory",kind:"learn",icon:"📘",title:"핵심이론 요약",desc:"공식·회로도·표를 한눈에 — 문제 풀기 전에 과목별 핵심이론부터",onClick:homeGo(()=>theoryOpen())},
+    {id:"concept",kind:"learn",icon:"🖼️",title:"그림으로 개념 잡기",desc:`옴의 법칙·플레밍 법칙·변압기·3로 스위치·장주까지 그림 ${(window.CONCEPTS||[]).length}장`,onClick:homeGo(()=>conceptOpen())},
+    {id:"calc",kind:"learn",icon:"🧮",title:"계산 문제 풀이",desc:"교재에 수식 해설이 없는 계산 문제를 기출 24가지 유형으로 단계별 풀이",onClick:homeGo(()=>calcOpen())},
+    {id:"study",kind:"practice",icon:"📚",title:"과목별 연습",desc:"과목·회차를 골라 한 문제씩 — 고르면 바로 정답·해설",onClick:homeGo(studyPick)},
+    {id:"bank",kind:"practice",icon:"🔥",title:"반복기출 500제",desc:"빠지지 않고 반복 출제되는 500문제 — 과목별 연습 또는 시험",onClick:homeGo(bankPick)},
+    {id:"criteria",kind:"practice",icon:"📋",title:"출제기준 항목별 학습",desc:"공단 출제기준 20개 항목별 정답률을 보고 약한 항목만 연습·시험",onClick:homeGo(criteriaOpen)},
+    {id:"exam",kind:"exam",icon:"📝",title:"CBT 모의고사",desc:"실제 시험처럼 60문항 · 60분 · 자동 채점 — 아래 회차 목록에서 고르기",primary:true,onClick:homeExam},
+    {id:"random",kind:"exam",icon:"🎲",title:"유형별 랜덤 테스트",desc:`과목과 문항 수를 골라 ${ROUNDS.length||24}회차 전체에서 랜덤으로 나만의 시험지`,onClick:homeGo(randomPick)},
+    {id:"weak",kind:"review",icon:"🎯",title:"약점 집중 모드",desc:"내 정답률·오답을 분석해 가장 약한 과목과 틀렸던 문제부터",onClick:homeGo(weakPick)},
+    {id:"note",kind:"review",icon:"🔖",title:"오답노트",desc:wrong?"틀린 문제만 모아 다시 풀기":"아직 저장된 오답이 없어요",badge:wrong?wrong+"문제":"",disabled:!wrong,onClick:homeGo(wrongNote)},
+    {id:"tog",kind:"game",icon:"🤝",title:"함께 풀기",desc:"막히면 💡힌트(관련 이론)·✂오답 지우기 — 도움 없이 맞히면 점수가 더 높아요",onClick:homeGo(togPick)}
+  ];
+  const secs=[];
+  if(ROUNDS.length){
+    secs.push({id:"set",type:"options",title:"⚙️ 시험 설정",rows:[{type:"check",key:"mix",label:"문제·보기 순서 섞기",value:MIX,
+      onChange:v=>{MIX=v;},
+      note:fixMode()
+        ?"🎓 <b>수업용 링크</b>로 들어왔습니다. 꺼 두면 기출 원래 번호 그대로라 «42번 보세요» 가 그대로 통합니다. 켜더라도 오늘 이 링크로 들어온 학생은 모두 같은 순서를 받습니다."
+        :"회차에 들어 있는 문제는 그대로이고 나오는 <b>차례</b>와 <b>보기 차례</b>만 바뀝니다. 같은 회차를 다시 풀어도 «정답은 3번» 을 외우게 되지 않습니다."}]});
+    const items=[],gm={};
+    ROUNDS.map((e,i)=>({e,i})).sort((a,b)=>b.e.year-a.e.year||a.e.round-b.e.round).forEach(({e,i})=>{
+      const y=e.year+"년",n=e.questions.length,k=examKey(e);
+      gm[y]=gm[y]||{c:0,q:0};gm[y].c++;gm[y].q+=n;
+      items.push({id:"round:"+k,group:y,kind:"exam",title:`${e.year}년 제${e.round}회`,meta:`CBT 기출복원 ${n}문항 · ${n}분`,
+        actions:[{id:"prac:"+k,text:"연습",onClick:()=>roundPractice(i)},{id:"exam:"+k,text:"실전 ▶",primary:true,onClick:()=>startCBT(i,MIX)}]});
+    });
+    const gmeta={};Object.keys(gm).forEach(y=>{gmeta[y]=gm[y].c+"회 · "+gm[y].q+"문항";});
+    secs.push({id:"rounds",type:"list",title:"📄 기출 회차",desc:"연도를 눌러 펼치세요 · <b>연습</b> = 고르면 바로 정답·해설 · <b>실전</b> = 60분 타이머·합격 판정",
+      groupFold:true,groupMeta:gmeta,items});
+  }
+  CBTHome.render(Object.assign({},HOME_TOOL,{
+    links:[{id:"rank",text:"🏆 랭킹",onClick:homeGo(rankOpen)}],
+    who:SYNC.on()?`${esc(me.cls||"")} ${esc(me.name||"")}`:"",onWho:SYNC.on()?logout:null,
+    stats:[{value:ROUNDS.length?ROUNDS.length+"회차":"🔒",label:ROUNDS.length?`기출 ${nQ}문항`:"기출 잠김"},
+           {value:nB+"제",label:"반복기출"},
+           {value:acc+"%",label:"누적 정답률",sub:`${st.correct}/${st.solved}`},
+           {value:wrong+"문제",label:"오답노트"},
+           {value:ti.label,label:"내 계급",sub:(g.xp||0).toLocaleString()+" XP"}],
+    lock:ROUNDS.length?{open:true,title:`기출 ${ROUNDS.length}회차 · ${nQ}문항 열림`}:{
+      title:"기출 회차는 코드를 넣어야 열려요",
+      desc:"기출 회차와 문제 그림은 <b>교재·기출 저작물</b>이라 선생님께 받은 <b>이번 주 코드(8자리)</b>가 있어야 열립니다.<br><b>이론·개념 배우기와 반복기출 500제는 코드 없이</b> 그대로 쓸 수 있어요.",
+      html:'<button type="button" class="ch-btn pri" data-ch="unlock" id="homeUnlock">🔑 코드 넣기</button>',
+      after(el){el.querySelector("#homeUnlock").onclick=openLock;}},
+    modes,sections:secs,teacher:homeTeacher(),foot:HOME_FOOT
+  }));
+  if(window.PrintExam)PrintExam.refresh();
+}
+
 /* ---------------- CBT ---------------- */
 function startCBTpick(){
   const opts=ROUNDS.map((e,i)=>`<option value="${i}">${e.title}</option>`).join("");
@@ -811,6 +931,11 @@ function startCBT(idx,mix){
   startCBTexam(e,true);
   CBT.roundIdx=idx;CBT.mix=!!mix;
 }
+/* 공용 시험 화면(cbt-exam.js)에 넘길 문항 — 실전(startCBTexam)과 연습(studyRun)이 같이 쓴다 */
+const CX_CSS='.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}';
+function cxItem(q){return {q:esc(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(esc),
+  a:q.answer-1, e:explHTML(q), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no};}
+function cxImg(it){return window.__peImg?window.__peImg(it.img):it.img;}
 function startCBTexam(e, timed){
   bumpTry(modeLabel(e));                    // 생기부용 도전 횟수
   const dur=e.questions.length*60;          // 문항당 1분 (60문항→60분)
@@ -818,11 +943,9 @@ function startCBTexam(e, timed){
   /* 실전 시험·결과 화면은 공용 cbt-exam.js (11개 CBT 도구가 같은 모양). 못 불러오면 예전 화면 */
   if(window.CBTExam){
     CBTExam.start({tool:'전기기능사 필기', title:e.title,
-      items:e.questions.map(q=>({q:esc(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(esc),
-        a:q.answer-1, e:explHTML(q), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no})),
+      items:e.questions.map(cxItem),
       minutes:timed?e.questions.length:0, pass:{score:60}, calc:true,
-      img:it=>window.__peImg?window.__peImg(it.img):it.img,
-      css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}',
+      img:cxImg, css:CX_CSS,
       above:'.zoomov,.xptoast,.lvlup', retryText:e.custom?'새 문제로 다시':'다시 풀기',
       onRetry:()=>retryCBT(), onExit:()=>{CBT=null;home();},
       onFinish:r=>{
@@ -1059,7 +1182,7 @@ function topicTest(name){
 function topicLearn(name){
   const qs=topicPool(name).map(it=>({...it.q,_k:it.k}));
   if(!qs.length){alert("이 항목에 해당하는 문제가 없습니다.");return;}
-  STUDY={qs,i:0,picked:null,label:name,back:"criteriaOpen"};renderStudy();
+  studyRun(qs,name,"criteriaOpen");
 }
 
 /* ---------------- 공용: 문제 범위 선택 ---------------- */
@@ -1684,7 +1807,7 @@ function bankPick(){
 function bankLearn(){
   const subj=$("#bSubj").value, qs=bankQs(subj);
   if(!qs.length){alert("해당 과목의 문제가 없습니다.");return;}
-  STUDY={qs,i:0,picked:null,label:"반복기출 500제",back:"bankPick"};renderStudy();
+  studyRun(qs,"반복기출 500제","bankPick");
 }
 function buildBankExam(cfg){
   let pool=bankQs(cfg.subj).map(q=>({q,k:q._k}));
@@ -1897,6 +2020,27 @@ function reviewCBT(){
 
 /* ---------------- 과목별 학습 ---------------- */
 let STUDY=null;
+/* 한 문제씩 바로 채점(연습) — 공용 시험 화면의 연습 모드(practice:true): 고르면 그 자리에서 맞음·틀림 + 해설, 문항마다 채점 1회.
+   못 불러오면 예전 화면(renderStudy). 기록(정답률·오답노트·XP)은 예전처럼 «고를 때마다» — onChange 로 새로 고른 문항만 받아 적는다.
+   back = 그만두면 돌아갈 화면 함수 이름 */
+function studyRun(qs,label,back){
+  if(!window.CBTExam){STUDY={qs,i:0,picked:null,label,back:back==="home"?"home":back};renderStudy();return;}
+  const done={};
+  CBTExam.start({tool:'전기기능사 필기', title:label+' · 연습', practice:true,
+    items:qs.map(cxItem), img:cxImg, css:CX_CSS, calc:true, subjects:allSubjects(),
+    above:'.zoomov,.xptoast,.lvlup',
+    onChange:st=>{st.answers.forEach((a,i)=>{if(a==null||done[i])return;done[i]=1;studyRecord(qs[i],a+1===qs[i].answer);});},
+    retryText:'처음부터 다시', onRetry:()=>studyRun(qs,label,back),
+    onExit:()=>{const f=window[back];(typeof f==="function"?f:home)();},
+    onFinish:r=>({html:`<b>연습 끝</b> — ${r.total}문항 중 <b>${r.correct}</b>개 맞힘. 틀린 문제는 <b>🔖 오답노트</b>에 저장됐어요.`})});
+}
+function studyRecord(q,ok){
+  const st=LS.getStat();st.solved++;if(ok)st.correct++;LS.setStat(st);
+  LS.addSubjResult(q.subject,ok);LS.addTopicResult(topicOf(q),ok);
+  if(!ok)LS.addWrong(q._k,q.no);
+  LS.markDay();xpGain(ok?8:2,ok?"배우기 정답":"참여");
+  SYNC.saveSoon();
+}
 function studyPick(){
   const subs=allSubjects();
   const subOpts=`<option value="__all">전체 과목</option>`+subs.map(s=>`<option value="${s}">${s}</option>`).join("");
@@ -1921,7 +2065,7 @@ function startStudy(){
     e.questions.forEach(q=>{if(sub!=="__all"&&q.subject!==sub)return;qs.push({...q,_k:examKey(e)});});});
   if(shuf)for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]];}
   if(!qs.length){alert("해당 조건의 문제가 없습니다.");return;}
-  STUDY={qs,i:0,picked:null,label:(sub==="__all"?"전체":sub)};renderStudy();
+  studyRun(qs,(sub==="__all"?"전체 과목":sub),"studyPick");
 }
 function renderStudy(){
   const q=STUDY.qs[STUDY.i],picked=STUDY.picked,done=picked!=null;
@@ -1943,12 +2087,7 @@ function renderStudy(){
     let cls="choice";
     if(done){cls+=" disabled";if(n===q.answer)cls+=" correct";else if(n===picked)cls+=" wrong";}
     d.className=cls;d.innerHTML=`<span class="num">${NUM[n]}</span><span>${q.choicesImg?"":esc(c)}</span>`;
-    if(!done)d.onclick=()=>{STUDY.picked=n;const ok=n===q.answer;
-      const st=LS.getStat();st.solved++;if(ok)st.correct++;LS.setStat(st);
-      LS.addSubjResult(q.subject,ok);LS.addTopicResult(topicOf(q),ok);
-      if(!ok)LS.addWrong(q._k,q.no);
-      LS.markDay();xpGain(ok?8:2,ok?"배우기 정답":"참여");
-      SYNC.saveSoon();renderStudy();};
+    if(!done)d.onclick=()=>{STUDY.picked=n;studyRecord(q,n===q.answer);renderStudy();};
     ch.appendChild(d);});
 }
 function studyGo(d){const ni=STUDY.i+d;if(ni<0||ni>=STUDY.qs.length)return;STUDY.i=ni;STUDY.picked=null;renderStudy();}
