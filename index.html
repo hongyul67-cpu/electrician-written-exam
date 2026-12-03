@@ -2032,7 +2032,30 @@ function studyRun(qs,label,back){
     onChange:st=>{st.answers.forEach((a,i)=>{if(a==null||done[i])return;done[i]=1;studyRecord(qs[i],a+1===qs[i].answer);});},
     retryText:'처음부터 다시', onRetry:()=>studyRun(qs,label,back),
     onExit:()=>{const f=window[back];(typeof f==="function"?f:home)();},
-    onFinish:r=>({html:`<b>연습 끝</b> — ${r.total}문항 중 <b>${r.correct}</b>개 맞힘. 틀린 문제는 <b>🔖 오답노트</b>에 저장됐어요.`})});
+    onFinish:r=>({html:`<b>연습 끝</b> — ${r.total}문항 중 <b>${r.correct}</b>개 맞힘. 틀린 문제는 <b>🔖 오답노트</b>에 저장됐어요.`+
+        `<button class="btn" id="stSend" style="width:100%;margin-top:12px;background:#16a34a;color:#fff">📤 선생님께 결과 제출</button>`,
+      after:el=>{const b=el.querySelector('#stSend');if(b)b.onclick=()=>submitStudy(r,qs,label);}})});
+}
+/* 연습 결과 제출 — CBT 회차 전체가 아니어도(과목별·출제기준 항목·500제 등) 낼 수 있게(12-03 사용자 요청).
+   오답은 「번호 내 답→정답」, 안 고른 문항은 무응답으로 센다 */
+function submitStudy(r,qs,label){
+  if(!rcReady()){
+    alert(['이 링크로는 제출이 되지 않아요.','',
+      '선생님이 나눠 준 제출용 링크(주소 뒤에 ?rc=... 가 붙은 링크)로',
+      '들어와야 반·번호를 입력하고 결과를 보낼 수 있습니다.','',
+      '연습은 지금 이대로 계속 하셔도 됩니다.'].join(String.fromCharCode(10)));
+    return;
+  }
+  const sh=(t,l)=>{t=String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();return t.length>l?t.slice(0,l-1)+'…':t;};
+  const txt=o=>(o&&typeof o==='object')?(o.t!=null?o.t:o.text):o;
+  const wrong=[];
+  qs.forEach((q,i)=>{const a=r.answers[i],ch=q.choices||[];if(a!=null&&a+1===q.answer)return;
+    const mine=a==null?'무응답':(q.choicesImg?'그림 '+(a+1):sh(txt(ch[a]),16));
+    const ans=q.choicesImg?'그림 '+q.answer:sh(txt(ch[q.answer-1]),16);
+    wrong.push((q.no!=null?q.no:i+1)+'번 '+mine+'→'+ans);});
+  const mode=label+' · 연습', g=LS.getGame(), ti=tierInfo(g.xp);
+  ResultCollector.open({score:r.score, correct:r.correct, total:r.total, wrong, durationSec:r.sec,
+    mode, retry:getTry(mode), tier:ti.label, detail:ti.label+" · "+(g.xp||0)+"XP", extra:gibuExtra().concat(['바로 채점 연습'])});
 }
 function studyRecord(q,ok){
   const st=LS.getStat();st.solved++;if(ok)st.correct++;LS.setStat(st);
