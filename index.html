@@ -820,7 +820,7 @@ function startCBTexam(e, timed){
     CBTExam.start({tool:'전기기능사 필기', title:e.title,
       items:e.questions.map(q=>({q:esc(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(esc),
         a:q.answer-1, e:explHTML(q), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no})),
-      minutes:timed?e.questions.length:0, pass:{score:60},
+      minutes:timed?e.questions.length:0, pass:{score:60}, calc:true,
       img:it=>window.__peImg?window.__peImg(it.img):it.img,
       css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}',
       above:'.zoomov,.xptoast,.lvlup', retryText:e.custom?'새 문제로 다시':'다시 풀기',
