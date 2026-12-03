@@ -251,7 +251,7 @@
   @media(max-width:520px){.omr{grid-template-columns:repeat(8,1fr)}.modes{grid-template-columns:1fr}.mode.wide{grid-column:auto}}
 </style>
 </head>
-<body data-build="8c89276a">
+<body data-build="5c2e43e0">
 <div class="wrap">
   <header class="top">
     <div class="logo">⚡</div>
@@ -322,7 +322,7 @@
 </div>
 <script>
 (function(){
-  var LOCK_KEY='elecexam_v1_pw', SHARED_KEY='hong_pw_v1';
+  var LOCK_KEY='elecexam_v1_pw', SHARED_KEY='hong_pw_v1', SEM_KEY='hong_sem_v1';   // SEM_KEY 학기 교사 코드 — 도구 공용
   var CK=null, BUILD='';
   var b64 = function(x){ return Uint8Array.from(atob(x), function(c){return c.charCodeAt(0);}); };
   var isoOf = function(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
@@ -333,7 +333,14 @@
   window.__peTeacher=function(){ return !!(INFO && INFO.role==='teacher'); };
   window.__peImg=function(rel){ return CK ? imgUrl(rel) : Promise.resolve(''); };
   /* 첫 화면(cbt-home.js) 교사 칸 — 교사로 열었으면 이번 주 학생 코드, 아니면 null */
-  window.__weekCodeNow=function(){ return (INFO && INFO.role==='teacher' && INFO.ms) ? weekCode(INFO.ms, mondayOf(new Date())) : Promise.resolve(null); };
+  /* 교사 — 마스터 암호(시크릿 ms) 또는 학기 교사 코드(시크릿 대신 그 학기 학생 코드 표 codes) */
+  var isTeacher=function(i){ return !!(i && i.role==='teacher' && (i.ms || i.codes)); };
+  var weekNow=function(i){
+    if(!isTeacher(i)) return Promise.resolve(null);
+    var mon=mondayOf(new Date());
+    return i.ms ? weekCode(i.ms, mon) : Promise.resolve(i.codes[isoOf(mon)] || null);
+  };
+  window.__weekCodeNow=function(){ return weekNow(INFO); };
 
   function say(t,c){ var m=$$('exlockMsg'); if(!m) return;
     m.innerHTML=t; m.style.color = c==='bad' ? '#dc2626' : (c==='ok' ? '#16a34a' : '#64748b'); }
@@ -412,12 +419,13 @@
       try{
         localStorage.setItem(LOCK_KEY, pw);
         if(!info.exp) localStorage.setItem(SHARED_KEY, pw);
+        else if(info.role==='teacher' && info.sem) localStorage.setItem(SEM_KEY, pw);   // 한 번 넣으면 그 학기 동안 모든 도구가 교사로
       }catch(_){}
 
       var extra = '';
-      if(!quiet && info.role==='teacher' && info.ms){
-        var c = await weekCode(info.ms, mondayOf(new Date()));
-        extra = '<br><b>이번 주 학생 코드 — ' + c.slice(0,4) + ' ' + c.slice(4) + '</b>';
+      if(!quiet && isTeacher(info)){
+        var c = await weekNow(info);
+        if(c) extra = (info.sem ? '<br>' + info.sem + '학기 교사 코드로 열었어요' : '') + '<br><b>이번 주 학생 코드 — ' + c.slice(0,4) + ' ' + c.slice(4) + '</b>';
       }
       say('✅ 기출이 열렸어요!' + extra, 'ok');
       window.__bootExam();
@@ -425,6 +433,7 @@
       return true;
     }catch(e){
       var m = e && e.message;
+      if(m === 'EXPIRED'){ try{ if(localStorage.getItem(SEM_KEY)===pw) localStorage.removeItem(SEM_KEY); }catch(_){} }   // 끝난 학기 교사 코드
       if(m === 'EXPIRED')      say('사용 기간이 끝난 코드예요(' + e.when + '까지). 이번 주 코드를 받으세요.', 'bad');
       else if(m === 'NOTYET')  say('아직 쓸 수 없는 코드예요. ' + e.when + '부터 씁니다.', 'bad');
       else if(!quiet)          say('코드가 맞지 않아요.', 'bad');
@@ -452,9 +461,7 @@
     /* 전에 열었던 기기면 묻지 않고 그대로 연다 */
     var tries = [];
     try{
-      var a = localStorage.getItem(LOCK_KEY), b = localStorage.getItem(SHARED_KEY);
-      if(a) tries.push(a);
-      if(b && b !== a) tries.push(b);
+      [LOCK_KEY, SHARED_KEY, SEM_KEY].forEach(function(k){ var v=localStorage.getItem(k); if(v && tries.indexOf(v)<0) tries.push(v); });
     }catch(_){}
     (function next(i){
       if(i >= tries.length) return;
