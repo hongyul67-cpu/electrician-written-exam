@@ -7,6 +7,7 @@
 <title>전기기능사 필기 · 기출 마스터</title>
 <!-- 교사용 시험지 PDF(문제지·정답표·정답·해설지) — 교사 암호로 열었을 때만 홈에 단추가 보입니다 -->
 <script src="https://hongyul67-cpu.github.io/links/print-exam.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/cbt-exam.js"></script>
 <style>
   :root{
     --bg:#0f172a; --panel:#ffffff; --ink:#1e293b; --muted:#64748b;
@@ -814,6 +815,23 @@ function startCBTexam(e, timed){
   bumpTry(modeLabel(e));                    // 생기부용 도전 횟수
   const dur=e.questions.length*60;          // 문항당 1분 (60문항→60분)
   CBT={exam:e,i:0,ans:{},submitted:false,timed:!!timed,left:timed?dur:0,dur:dur,timer:null};
+  /* 실전 시험·결과 화면은 공용 cbt-exam.js (11개 CBT 도구가 같은 모양). 못 불러오면 예전 화면 */
+  if(window.CBTExam){
+    CBTExam.start({tool:'전기기능사 필기', title:e.title,
+      items:e.questions.map(q=>({q:esc(q.q), o:q.choicesImg?q.choices.map(()=>''):q.choices.map(esc),
+        a:q.answer-1, e:explHTML(q), img:q.img, choicesImg:!!q.choicesImg, subject:q.subject, no:q.no})),
+      minutes:timed?e.questions.length:0, pass:{score:60},
+      img:it=>window.__peImg?window.__peImg(it.img):it.img,
+      css:'.ovl,.und,.stk{white-space:nowrap}.ovl{border-top:1.4px solid #000}.und{border-bottom:1.4px solid #000}.stk{text-decoration:line-through}',
+      above:'.zoomov,.xptoast,.lvlup', retryText:e.custom?'새 문제로 다시':'다시 풀기',
+      onRetry:()=>retryCBT(), onExit:()=>{CBT=null;home();},
+      onFinish:r=>{
+        e.questions.forEach((q,i)=>{if(r.answers[i]!=null)CBT.ans[q.no]=r.answers[i]+1;});
+        if(timed)CBT.left=Math.max(0,dur-r.sec);
+        return {html:gradeCBT(r.sec)};
+      }});
+    return;
+  }
   if(timed) CBT.timer=setInterval(()=>{CBT.left--;if(CBT.left<=0){clearInterval(CBT.timer);submitCBT()}else updateTimer();},1000);
   renderCBT();
 }
@@ -1730,7 +1748,12 @@ function quitCBT(){if(confirm("시험을 끝내고 처음 화면으로 갈까요
 function submitCBT(){
   const un=CBT.exam.questions.length-Object.keys(CBT.ans).length;
   if(un>0&&!(CBT.timed&&CBT.left<=0)&&!confirm(`아직 ${un}문제를 풀지 않았습니다. 제출할까요?`))return;
-  clearInterval(CBT.timer);CBT.submitted=true;
+  clearInterval(CBT.timer);
+  gradeCBT();resultCBT(CBT._correct,CBT._wrong);
+}
+/* 채점·기록(통계·오답노트·XP·결과 저장). 공용 시험 화면에서는 결과 화면 「도구 칸」에 넣을 HTML 을 돌려준다 */
+function gradeCBT(sec){
+  CBT.submitted=true;
   const e=CBT.exam,k=examKey(e);let correct=0;const wrongList=[];
   let combo=0,maxCombo=0;
   e.questions.forEach(q=>{const a=CBT.ans[q.no];const ok=a===q.answer;
@@ -1753,7 +1776,14 @@ function submitCBT(){
   CBT._xp=gain;CBT._maxCombo=mc;
   xpGain(gain,why);
   SYNC.result(e.title,score,correct,total);SYNC.save();
-  resultCBT(correct,wrongList);
+  CBT._score=score;CBT._correct=correct;CBT._total=total;CBT._wrong=wrongList;
+  CBT._dur=sec!=null?sec:(CBT.timed?(CBT.dur-CBT.left):0);
+  return `${mc>=5?`<div style="text-align:center"><span class="combo">🔥 ${mc}연속 정답</span></div>`:""}
+    <div style="text-align:center;margin-top:4px;font-size:16px;font-weight:900;color:#b45309">⚡ +${gain} XP 획득!</div>
+    <div style="margin-top:8px">${tierBarHTML().replace('onclick="rankOpen()"','')}</div>
+    <button class="btn" style="width:100%;margin-top:14px;background:#16a34a;color:#fff" onclick="submitResult()">📤 선생님께 결과 제출</button>
+    <div style="margin-top:8px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all">
+      🧑‍🏫 제출하면 <b>활동·성취·반복·계급</b>을 바탕으로 한 <b>생기부(세특) 키워드와 문장 초안</b>이 자동으로 함께 기록돼요.</div>`;
 }
 function resultCBT(correct,wrongList){
   const e=CBT.exam,total=e.questions.length;const score=Math.round(correct/total*100);
