@@ -162,8 +162,8 @@ window.CONCEPTS.push(
  pts:["절연저항: 전선과 대지 사이가 잘 절연되어 있는지 → 메거로 측정 (MΩ)",
       "접지저항: 접지극과 대지 사이 저항 → 콜라우시 브리지법",
       "정전이 어려워 측정이 곤란하면 누설전류 1[mA] 이하로 유지"],
- svg:`<svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg">
-  <rect width="440" height="220" fill="#fff"/>
+ svg:`<svg viewBox="0 0 457 220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="457" height="220" fill="#fff"/>
   <text x="20" y="24" font-size="13" font-weight="700" fill="#0891b2">절연저항 · 메거</text>
   <rect x="30" y="40" width="90" height="70" rx="8" fill="#e0f2fe" stroke="#0891b2" stroke-width="3"/>
   <circle cx="75" cy="66" r="16" fill="#fff" stroke="#155e75" stroke-width="2.5"/>
@@ -282,7 +282,7 @@ window.CONCEPTS.push(
   <path d="M120 96 L60 176 M120 96 L180 176" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
   <rect x="56" y="176" width="128" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
   <text x="120" y="208" font-size="12.5" text-anchor="middle" fill="#334155">면적 A [m²] → 조도 E [lx]</text>
-  <text x="200" y="122" font-size="12.5" font-weight="700" fill="#d97706">광도 I [cd]</text>
+  <text x="158" y="130" font-size="12.5" font-weight="700" fill="#d97706">광도 I [cd]</text>
   <path d="M150 110 H196" stroke="#d97706" stroke-width="2" fill="none"/>
   <rect x="248" y="34" width="172" height="130" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
   <text x="334" y="58" font-size="13" font-weight="700" text-anchor="middle" fill="#92400e">단위 정리</text>

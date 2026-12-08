@@ -215,8 +215,8 @@ window.CONCEPTS.push(
  pts:["배선용차단기(MCCB): 과부하·단락 시 회로를 끊어 전선을 보호",
       "누전차단기(ELB): 누전 시 사람을 보호 (감도 30mA 이하가 기본)",
       "분전반에서 간선 → 분기회로로 나눠 각 방으로 보낸다"],
- svg:`<svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-  <rect width="440" height="230" fill="#fff"/>
+ svg:`<svg viewBox="0 0 468 230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="468" height="230" fill="#fff"/>
   <rect x="120" y="30" width="200" height="150" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
   <text x="220" y="24" font-size="13" text-anchor="middle" fill="#64748b">분전반</text>
   <rect x="140" y="50" width="70" height="34" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>

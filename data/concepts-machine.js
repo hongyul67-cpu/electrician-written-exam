@@ -7,8 +7,8 @@ window.CONCEPTS.push(
  pts:["계자: 자속을 만드는 부분 (자석·계자코일)",
       "전기자: 자속 속에서 회전하며 기전력이 생기는 부분",
       "정류자 + 브러시: 안에서 생긴 교류를 직류로 바꿔 밖으로 뽑아낸다"],
- svg:`<svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-  <rect width="440" height="230" fill="#fff"/>
+ svg:`<svg viewBox="0 0 476 230" xmlns="http://www.w3.org/2000/svg">
+  <rect width="476" height="230" fill="#fff"/>
   <rect x="40" y="50" width="46" height="120" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
   <text x="63" y="116" font-size="17" font-weight="700" text-anchor="middle" fill="#2563eb">N</text>
   <rect x="264" y="50" width="46" height="120" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>

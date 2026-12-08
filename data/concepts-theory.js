@@ -22,7 +22,7 @@ window.CONCEPTS.push(
   <text x="100" y="112" font-size="19" font-weight="700" text-anchor="middle" fill="#1e293b">V</text>
   <text x="58" y="92" font-size="17" font-weight="700" fill="#dc2626">+</text>
   <text x="58" y="128" font-size="21" font-weight="700" fill="#2563eb">−</text>
-  <text x="100" y="178" font-size="12" text-anchor="middle" fill="#64748b">전원(전압)</text>
+  <text x="28" y="168" font-size="12" fill="#64748b">전원(전압)</text>
   <path d="M172 36 H236" stroke="#0891b2" stroke-width="3.5" fill="none"/>
   <path d="M236 29 L252 36 L236 43 z" fill="#0891b2"/>
   <text x="198" y="26" font-size="15" font-weight="700" text-anchor="middle" fill="#0891b2">I (전류)</text>
@@ -141,10 +141,10 @@ window.CONCEPTS.push(
     <text x="34" y="64" font-size="12" font-weight="700" fill="#2563eb">B</text>
     <circle cx="78" cy="86" r="11" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
     <circle cx="78" cy="86" r="3.5" fill="#0891b2"/>
-    <text x="78" y="126" font-size="11.5" text-anchor="middle" fill="#0891b2">전류 I</text>
+    <text x="78" y="126" font-size="11.5" text-anchor="middle" fill="#0891b2">전류 I (⊙ 나옴)</text>
     <path d="M78 74 V44" stroke="#dc2626" stroke-width="4" fill="none"/>
     <path d="M78 40 l-6 9 h12 z" fill="#dc2626"/>
-    <text x="96" y="40" font-size="13" font-weight="700" fill="#dc2626">힘 F</text>
+    <text x="70" y="40" font-size="13" font-weight="700" fill="#dc2626" text-anchor="end">힘 F</text>
   </g>
   <text x="238" y="24" font-size="14.5" font-weight="700" fill="#16a34a">오른손 = 발전기 (전기가 생김)</text>
   <g transform="translate(250,36)">
@@ -153,11 +153,11 @@ window.CONCEPTS.push(
     <path d="M18 70 H140" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
     <text x="34" y="64" font-size="12" font-weight="700" fill="#16a34a">B</text>
     <circle cx="78" cy="86" r="11" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
-    <path d="M72 86 H84" stroke="#0891b2" stroke-width="3" fill="none"/>
+    <path d="M71 79 L85 93 M85 79 L71 93" stroke="#0891b2" stroke-width="3" fill="none"/>
     <path d="M78 74 V44" stroke="#1e293b" stroke-width="4" fill="none"/>
     <path d="M78 40 l-6 9 h12 z" fill="#1e293b"/>
-    <text x="96" y="40" font-size="13" font-weight="700" fill="#1e293b">운동 v</text>
-    <text x="78" y="126" font-size="11.5" text-anchor="middle" fill="#0891b2">기전력 e</text>
+    <text x="70" y="40" font-size="13" font-weight="700" fill="#1e293b" text-anchor="end">운동 v</text>
+    <text x="78" y="126" font-size="11.5" text-anchor="middle" fill="#0891b2">기전력 e (⊗ 들어감)</text>
   </g>
   <text x="220" y="216" font-size="13" text-anchor="middle" fill="#64748b">엄지 = 힘·운동 / 검지 = 자속밀도 B / 중지 = 전류·기전력</text>
  </svg>`},
@@ -198,9 +198,9 @@ window.CONCEPTS.push(
   <path d="M50 20 V200" stroke="#94a3b8" stroke-width="2" fill="none"/>
   <path d="M50 110 q47 -95 94 0 t94 0 t94 0 t94 0" fill="none" stroke="#d97706" stroke-width="3.5"/>
   <path d="M50 40 H420" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5" fill="none"/>
-  <text x="380" y="34" font-size="13" font-weight="700" fill="#dc2626">최대값 Vm</text>
+  <text x="436" y="34" font-size="13" font-weight="700" fill="#dc2626" text-anchor="end">최대값 Vm</text>
   <path d="M50 61 H420" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="7 5" fill="none"/>
-  <text x="360" y="76" font-size="13" font-weight="700" fill="#16a34a">실효값 0.707Vm</text>
+  <text x="436" y="80" font-size="13" font-weight="700" fill="#16a34a" text-anchor="end">실효값 0.707Vm</text>
   <path d="M50 65 H160" stroke="none" fill="none"/>
   <text x="112" y="206" font-size="12.5" text-anchor="middle" fill="#64748b">1주기 (T)</text>
   <path d="M50 190 H144" stroke="#64748b" stroke-width="1.5" fill="none"/>
@@ -223,10 +223,10 @@ window.CONCEPTS.push(
   <text x="140" y="104" font-size="16" font-weight="700" fill="#dc2626">임피던스 Z</text>
   <path d="M104 170 a34 34 0 0 0 10 -22" fill="none" stroke="#166534" stroke-width="2.5"/>
   <text x="118" y="163" font-size="14" font-weight="700" fill="#166534">θ</text>
-  <text x="330" y="60" font-size="13.5" font-weight="700" fill="#166534">cosθ = R/Z</text>
-  <text x="330" y="82" font-size="12.5" fill="#64748b">= 역률</text>
-  <text x="330" y="112" font-size="12.5" fill="#64748b">코일 X_L=2πfL</text>
-  <text x="330" y="132" font-size="12.5" fill="#64748b">콘덴서 X_C=1/2πfC</text>
+  <text x="300" y="36" font-size="13.5" font-weight="700" fill="#166534">cosθ = R/Z</text>
+  <text x="300" y="56" font-size="12.5" fill="#64748b">= 역률</text>
+  <text x="286" y="144" font-size="12.5" fill="#64748b">코일 X_L=2πfL</text>
+  <text x="286" y="162" font-size="12.5" fill="#64748b">콘덴서 X_C=1/2πfC</text>
  </svg>`},
 
 {s:"전기이론", t:"3상 Y결선 · Δ결선", crit:"교류회로",
