@@ -606,7 +606,7 @@ function tierBarHTML(){
   return `<div class="tierbar" onclick="rankOpen()">
     <div class="tic">${info.t.ic}</div>
     <div class="tinfo">
-      <div class="tname" style="color:${info.t.c}">${esc(info.label)}</div>
+      <div class="tname" style="color:color-mix(in srgb,${info.t.c} 55%,#1c2430)">${esc(info.label)}</div>
       <div class="txp">${(g.xp||0).toLocaleString()} XP${info.nextLabel?` · ${info.nextLabel}까지 ${info.toNext.toLocaleString()} XP`:" · 최고 계급!"}</div>
       <div class="tprog"><div style="width:${info.pct}%;background:${info.t.c}"></div></div>
     </div>
@@ -1260,7 +1260,7 @@ function rankOpen(){
     const on=k===info.i;
     return `<div class="trow${on?" on":""}" ${on?`style="border-color:${t.c}"`:""}>
       <div class="ric">${t.ic}</div>
-      <div class="rn" style="color:${on?t.c:'#334155'}">${t.n}${on?" "+info.sub:""}</div>
+      <div class="rn" style="color:${on?'color-mix(in srgb,'+t.c+' 55%,#1c2430)':'#334155'}">${t.n}${on?" "+info.sub:""}</div>
       <div class="rx">${t.min.toLocaleString()} XP${on?" ← 지금":""}</div>
     </div>`;}).join("");
   const recs=(g.best||[]).slice(0,10).map((r,i)=>`
@@ -1278,9 +1278,9 @@ function rankOpen(){
     <span class="pill">랭킹 · 전적</span>
     <div style="text-align:center;padding:14px 0 6px">
       <div style="font-size:62px;line-height:1">${info.t.ic}</div>
-      <div style="font-size:26px;font-weight:900;color:${info.t.c};margin-top:4px">${esc(info.label)}</div>
+      <div style="font-size:26px;font-weight:900;color:color-mix(in srgb,${info.t.c} 55%,#1c2430);margin-top:4px">${esc(info.label)}</div>
       <div style="font-size:14px;color:var(--muted);margin-top:4px">${(g.xp||0).toLocaleString()} XP
-        ${info.nextLabel?` · <b style="color:${info.t.c}">${esc(info.nextLabel)}</b>까지 ${info.toNext.toLocaleString()} XP`:" · 최고 계급 달성! 👑"}</div>
+        ${info.nextLabel?` · <b style="color:color-mix(in srgb,${info.t.c} 55%,#1c2430)">${esc(info.nextLabel)}</b>까지 ${info.toNext.toLocaleString()} XP`:" · 최고 계급 달성! 👑"}</div>
       <div class="tprog" style="max-width:320px;margin:10px auto 0;background:#e8ebf2">
         <div style="width:${info.pct}%;background:${info.t.c};height:8px;border-radius:999px"></div></div>
     </div>
