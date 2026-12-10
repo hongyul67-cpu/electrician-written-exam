@@ -293,7 +293,7 @@ span.gi-veil{display:inline-block}
     </div>
   </header>
   <div id="app"></div>
-  <p style="text-align:center"><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산 수업 및 파일 과제</a> · <a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거 수업 및 파일 과제</a></p>
+  <p style="text-align:center"><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산 수업 및 파일 과제</a> · <a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거 수업 및 파일 과제</a> · <a href="weakness-retest.html">7~8차시 · 취약 영역 진단과 조건 변경 재풀이</a></p>
   <div style="text-align:center;margin-top:12px">
     <button type="button" id="openBoard"
       style="background:none;border:none;color:#212c56;font-size:13px;cursor:pointer;padding:6px;font-family:inherit">
@@ -351,7 +351,7 @@ span.gi-veil{display:inline-block}
     </div>
     <div class="msg" id="exlockMsg"></div>
     <button class="skip" id="exlockSkip">코드 없이 이론만 보기 →</button>
-    <p><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산 수업 및 파일 과제</a> · <a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거 수업 및 파일 과제</a></p>
+    <p><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산 수업 및 파일 과제</a> · <a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거 수업 및 파일 과제</a> · <a href="weakness-retest.html">7~8차시 · 취약 영역 진단과 조건 변경 재풀이</a></p>
   </div>
 </div>
 <script>
@@ -869,6 +869,10 @@ function homeNew(){
     {id:"tog",kind:"game",icon:"🤝",title:"함께 풀기",desc:"막히면 💡힌트(관련 이론)·✂오답 지우기 — 도움 없이 맞히면 점수가 더 높아요",onClick:homeGo(togPick)}
   ];
   const secs=[];
+  secs.push({id:"file-lessons",type:"html",title:"차시별 학습지와 파일 과제",
+    html:'<p><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산</a></p>'+
+      '<p><a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거</a></p>'+
+      '<p><a href="weakness-retest.html">7~8차시 · 취약 영역 진단과 조건 변경 재풀이</a></p>'});
   if(ROUNDS.length){
     secs.push({id:"set",type:"options",title:"⚙️ 시험 설정",rows:[{type:"check",key:"mix",label:"문제·보기 순서 섞기",value:MIX,
       onChange:v=>{MIX=v;},

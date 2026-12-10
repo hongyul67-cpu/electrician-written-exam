@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>취약 영역 진단과 조건 변경 재풀이</title><style>*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#182d35;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;margin:auto;padding:16px}section,header{background:white;border:1px solid #bfd2d5;border-radius:10px;padding:clamp(13px,3vw,26px);margin:10px 0}h1,h2,h3{margin:.25em 0 .6em;line-height:1.36}p{margin:.6em 0}a{color:#075966}nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,nav a{font:inherit;color:#124d57;background:#eef8f8;border:1px solid #72979c;border-radius:6px;padding:6px 11px;cursor:pointer}button:disabled{opacity:.5}button.save{background:#165c66;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #245b89;outline-offset:2px}.slide,.record{background:#eff6f5;border-left:4px solid #24727b;padding:12px;margin:8px 0}fieldset{border:1px solid #acbfc5;border-radius:6px;padding:11px;margin:13px 0;min-width:0}legend{font-weight:bold}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #9db2b8;text-align:center;padding:5px}th{background:#e9f2f2}.log{font-size:.93rem}.log th,.log td{padding:4px 3px}.row>label{flex:1 1 120px;min-width:0}input,textarea,select{font:inherit;color:inherit;border:1px solid #829da2;border-radius:4px;max-width:100%;padding:4px}label{display:block;margin:6px 0}input,textarea,select{display:block}input,textarea,.row select{width:100%}textarea{min-height:54px}.blank{border-bottom:1px solid #8fa5ac;min-height:2em}.note{font-size:.93rem}.paper-entry{min-height:2.4em}@media(max-width:480px){main{padding:8px}table{font-size:.88rem}.log{font-size:.83rem}.log th,.log td{padding:4px 2px}}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white;font-size:10.5pt;color:black}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{padding:0;margin:0;border:0}#worksheet td{height:7mm}.blank{min-height:9mm}#worksheet .log th,#worksheet .log td{padding:2px}.note{font-size:10pt}}
+.item{border-top:1px solid #bccbcb;padding:8px 0}.opt{display:inline-flex;align-items:center;gap:4px;margin:4px 12px 4px 0}.opt input{width:auto}.line{border-bottom:1px solid #95a7ad;min-height:3em}.box{padding:10px;background:#f0f6f5}.hint{font-size:.94em}.answerrow{margin:4px 0}.grade{font-weight:600}[hidden]{display:none!important}@media print{#worksheet td{height:9mm}.line{min-height:12mm}}</style></head>
+<body><main><header><p>전기기능사 필기 7~8차시 · 학기 13~17주</p><h1>취약 영역 진단과 조건 변경 재풀이</h1><p>세 문제로 단위·개념·조건 읽기를 진단하고, 틀린 유형을 다른 값으로 다시 풀어 다음 시험의 확인 순서를 정하세요.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p><a href="index.html">과목 홈</a> · <a href="circuit-units.html">1~3차시 회로 조건과 단위</a> · <a href="device-choice.html">4~6차시 기기와 설비 선택</a></p></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="ask"></p></div><nav><button id="prev">이전 슬라이드</button><span id="position"></span><button id="next">다음 슬라이드</button></nav></section>
+<section id="worksheet"><h2>취약 영역 진단과 조건 변경 재풀이 학습지</h2><p>전기기능사 필기 7~8차시 · 13~17주　반 ____　번호 ____　이름 ________</p>
+<p>13주 · 목표 ____분　실제 ____분 ____초. 화면에서 먼저 답한 뒤 첫 선택과 정오를 적으세요.</p><table><tr><th>유형</th><th>첫 진단 · 내 답</th><th>혼합 재시험 · 내 답</th><th>바뀐 판단</th></tr><tr><th>단위</th><td></td><td></td><td></td></tr><tr><th>개념</th><td></td><td></td><td></td></tr><tr><th>조건 읽기</th><td></td><td></td><td></td></tr></table>
+<p class="line">14주 · 다시 풀 유형과 이유, 바뀐 값 하나 및 계산으로 검산</p><p class="line">15주 · 다른 유형에 대한 짝의 질문, 내가 보완한 식 선택의 이유</p><p class="line">16주 · 처음과 재시험 결과를 비교하고 남은 유형 정하기</p><p class="line">17주 · 마지막 문제에 적용한 원리, 수치·단위와 다음 확인 순서</p><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 개인 재풀이 기록</h2>
+<fieldset><legend>13주 · 첫 진단</legend><label>목표 시간<select id="minutes"><option>2</option><option>3</option><option>5</option></select>분</label><button type="button" id="begin">목표 시간으로 시작</button><div id="diag" hidden></div><p class="grade" id="clock" role="status"></p></fieldset>
+<div id="phase2" hidden><fieldset><legend>14주 · 유형 선택과 조건 변경</legend><p>첫 진단에서 틀린 유형 중 하나를 고르세요. 모두 맞으면 더 연습할 유형을 고릅니다.</p><label>다시 풀 유형<select id="focus"></select></label><button type="button" id="practice">조건 변경 문항 열기</button><div id="retry"></div></fieldset></div>
+<form id="form"><fieldset><legend>제출자</legend><div class="row"><label>반<input required name="cls" maxlength="30"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="30"></label></div></fieldset>
+<label>14주 · 처음 판단과 조건 변경 결과를 비교하고 식·단위로 검산하세요.<textarea required name="correction"></textarea></label>
+<label>15주 · 다시 푼 것과 다른 유형을 설명하세요. 짝의 질문(혼자면 스스로 한 질문)과 그 뒤 보완한 식 선택의 이유를 쓰세요.<textarea required name="partner"></textarea></label>
+<fieldset id="phase3" hidden><legend>16주 · 새 혼합 재시험</legend><button type="button" id="newset">독립 재시험 열기</button><div id="mix"></div></fieldset>
+<div id="phase4" hidden><fieldset><legend>17주 · 남은 유형</legend><label>마지막으로 확인할 유형<select id="remaining"></select></label><button type="button" id="lastopen">마지막 문항 열기</button><div id="last"></div></fieldset></div>
+<label>16~17주 · 두 시험 결과를 비교하고 마지막 문제의 검산 및 다음 문제에서 쓸 확인 순서를 적으세요.<textarea required name="finalnote"></textarea></label>
+<button type="submit" class="save">답안 파일 내려받기</button><p id="status" role="status"></p></form></section></main>
+<script>
+const bank={"diag":[["단위","0.20 A를 mA로 바꾸면?",["2 mA","20 mA","200 mA"],2,"A에서 mA로 바꿀 때 1,000을 곱한다."],["개념","같은 전압에서 저항만 두 배가 되면 전류는?",["절반","두 배","같음"],0,"I=V/R이므로 전류는 절반이다."],["조건","12 W 표시등을 30분 켠 전기에너지는?",["360 Wh","6 Wh","24 Wh"],1,"30분은 0.5 h이므로 12 W×0.5 h=6 Wh다."]],"mix":[["조건","18 W 부하를 20분 가동한 에너지는?",["360 Wh","0.9 Wh","6 Wh"],2,"20분은 1/3 h이므로 6 Wh다."],["단위","750 mA를 A로 적으면?",["0.750 A","7.50 A","750000 A"],0,"mA에서 A로 바꿀 때 1,000으로 나눈다."],["개념","저항이 같고 입력 전압만 세 배가 되면 전류는?",["1/3배","3배","같음"],1,"저항이 일정하면 전류는 전압에 비례한다."]],"retry":[["단위","0.32 A를 mA로 바꾸면?",["32 mA","320 mA","3.2 mA"],1,"0.32×1,000=320 mA."],["개념","같은 9 V에서 3 Ω이 9 Ω으로 바뀌면 전류는?",["3 A에서 1 A","1 A에서 3 A","3 A 유지"],0,"9/3=3 A, 9/9=1 A다."],["조건","12 W 표시등을 45분 켜면?",["540 Wh","6 Wh","9 Wh"],2,"45/60=0.75 h, 12×0.75=9 Wh다."]],"last":[["단위","0.048 A는 몇 mA인가?",["4.8 mA","48 mA","480 mA"],1,"0.048×1,000=48 mA."],["개념","12 Ω의 입력 전압을 6 V에서 12 V로 바꾸면?",["0.5 A→1 A","1 A→0.5 A","2 A→2 A"],0,"6/12=0.5 A, 12/12=1 A다."],["조건","24 W 표시등을 15분 가동하면?",["360 Wh","1.6 Wh","6 Wh"],2,"15분=0.25 h, 24×0.25=6 Wh다."]]};
+const deck=[['13주 · 첫 진단','목표 시간을 먼저 선택하고 세 문제를 풉니다. 채점 뒤 내 선택과 해설을 비교해 단위 변환, 개념, 조건 읽기 중 어느 지점에서 달라졌는지 표시하세요.','계산 결과의 숫자는 맞아도 단위가 달라질 수 있나요?'],['14주 · 조건 하나 바꿔 다시 풀기','예를 들어 5 W를 두 시간 쓴 에너지는 10 Wh입니다. 시간을 한 시간으로 바꾸면 같은 식으로 5 Wh가 됩니다. 어느 조건을 고정하고 무엇을 바꿨는지 먼저 밝히세요.','같은 원리를 썼다는 점을 어떤 식으로 보일까요?'],['15주 · 짝의 질문으로 풀이 고치기','첫 유형과 다른 유형을 골라 왜 그 식을 썼는지 설명합니다. 짝은 “무엇이 일정한가?” 또는 “어느 단위가 필요한가?”를 물어보세요.','질문을 들은 뒤 원래 빠졌던 근거를 한 줄로 덧붙이세요.'],['16주 · 새 혼합 재시험','조건과 숫자가 달라진 세 문제를 다시 풉니다. 첫 진단과 재시험을 같은 유형끼리 맞춰 정오가 바뀐 곳을 찾습니다.','틀린 수가 같아도 틀린 유형은 달라지지 않았나요?'],['17주 · 다음 시험의 확인 순서','남은 유형 한 문제를 다시 풀고 확인 순서를 씁니다. 모두 맞았다면 가장 확신이 낮았던 유형을 고르고 수치·단위로 확인하세요.','무엇부터 보고 어떤 계산으로 끝낼지 짝이 따라 할 수 있도록 쓰세요.']];
+const toolKey='weaknessretest',taskName='취약 영역 진단과 조건 변경 재풀이';
+const el=id=>document.getElementById(id),form=el('form');
+let slide=0;
+function drawSlide(){const [title,text,ask]=deck[slide];el('heading').textContent=title;el('bodyText').textContent=text;el('ask').textContent=ask;el('prev').disabled=slide===0;el('next').disabled=slide===deck.length-1;el('position').textContent=(slide+1)+' / '+deck.length}
+el('next').onclick=()=>{slide++;drawSlide()};el('prev').onclick=()=>{slide--;drawSlide()};drawSlide();
+el('print').onclick=()=>window.print();
+const val=n=>form.elements[n].value.trim();
+let prior='',id='';
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();el('status').textContent='빈칸을 작성하세요.';return}}
+ if(!results.last){el('status').textContent='첫 진단부터 마지막 재풀이까지 완료하세요.';return}
+ const answer={type:'practice-answer-v1',tool:toolKey,task:taskName,cls:val('cls'),num:val('num'),name:val('student'),answers:collect()};
+ const signature=JSON.stringify(answer);if(prior!==signature){id=crypto.randomUUID();prior=signature}answer.id=id;
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ link.href=url;link.download=(taskName+'_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);el('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+
+const results={};let started=0, elapsed=0;const types=['단위','개념','조건'];
+function choices(target,items){
+ const sel=el(target);sel.replaceChildren();for(const t of items)sel.add(new Option(t,t));
+}
+function quiz(key,questions,done){
+ const host=el(key);host.hidden=false;host.replaceChildren();
+ questions.forEach(([type,q,options],i)=>{
+  const grp=document.createElement('fieldset');grp.className='item';
+  const label=document.createElement('legend');label.textContent=(i+1)+'. '+q;grp.append(label);
+  options.forEach((opt,x)=>{const node=document.createElement('label');node.className='opt';const radio=document.createElement('input');radio.type='radio';radio.name=key+'-'+i;radio.value=x;node.append(radio,document.createTextNode(opt));grp.append(node)});host.append(grp);
+ });
+ const mark=document.createElement('button');mark.type='button';mark.textContent='이 묶음 한 번 채점';const feedback=document.createElement('div');feedback.setAttribute('role','status');host.append(mark,feedback);
+ mark.onclick=()=>{
+  const selected=questions.map((_,i)=>host.querySelector('input[name="'+key+'-'+i+'"]:checked'));
+  if(selected.some(opt=>!opt)){feedback.textContent='각 문제에서 답을 하나씩 선택하세요.';return}
+  results[key]=questions.map(([type,q,opts,correct,why],i)=>({type,q,choice:opts[selected[i].value],ok:Number(selected[i].value)===correct,why}));
+  mark.disabled=true;host.querySelectorAll('input').forEach(n=>n.disabled=true);feedback.replaceChildren();
+  for(const r of results[key]){const p=document.createElement('p');p.className='answerrow';p.textContent=(r.ok?'정답':'오답')+' · '+r.type+' · 내 답 '+r.choice+' / '+r.why;feedback.append(p)} done();
+ };
+}
+function nextTypes(records){const missed=records.filter(r=>!r.ok).map(r=>r.type);return missed.length?missed:types}
+el('begin').onclick=()=>{el('begin').disabled=true;el('minutes').disabled=true;started=Date.now();el('clock').textContent='첫 진단 시작 · 목표 '+el('minutes').value+'분';quiz('diag',bank.diag,()=>{
+ elapsed=Math.round((Date.now()-started)/1000);el('clock').textContent='목표 '+el('minutes').value+'분 · 실제 '+elapsed+'초';choices('focus',nextTypes(results.diag));el('phase2').hidden=false;
+})};
+el('practice').onclick=()=>{el('practice').disabled=true;el('focus').disabled=true;quiz('retry',bank.retry.filter(q=>q[0]===el('focus').value),()=>el('phase3').hidden=false)};
+el('newset').onclick=()=>{el('newset').disabled=true;quiz('mix',bank.mix,()=>{choices('remaining',nextTypes(results.mix));el('phase4').hidden=false})};
+el('lastopen').onclick=()=>{el('lastopen').disabled=true;el('remaining').disabled=true;quiz('last',bank.last.filter(q=>q[0]===el('remaining').value),()=>el('status').textContent='마지막 재풀이를 기록했습니다.')};
+function summary(key){return results[key].map(r=>r.type+' · '+r.q+' / 내 답 '+r.choice+' ('+(r.ok?'정답':'오답')+')').join(' | ')}
+function collect(){return ['13주 첫 진단 · 목표 '+el('minutes').value+'분, 실제 '+elapsed+'초 · '+summary('diag'),'14주 조건 변경 · '+summary('retry'),'14주 검산 · '+val('correction'),'15주 짝 질문과 설명 보완 · '+val('partner'),'16주 혼합 재시험 · '+summary('mix'),'17주 마지막 문항 · '+summary('last'),'17주 개인 재풀이 기록 · '+val('finalnote')]}
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
