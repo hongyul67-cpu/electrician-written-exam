@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기기와 설비 선택 근거 · 전기기능사 필기</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity,.evidence-options{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide,.evidence{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.evidence p,.task-row p{margin:.35rem 0}button[aria-pressed=true],button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:520px;height:auto}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}.evidence-options{margin:.7rem 0}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.evidence-options,.screen{display:none!important}.paper{display:block}.evidence[hidden]{display:block!important}h2{font-size:18pt}.model,.task-row,.evidence{break-inside:avoid}.model,.evidence{font-size:10pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:85mm}.model table{font-size:9pt}.evidence{border:1px solid #888}.task-row{margin:2mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.task-row{margin:2.3mm 0}.write{height:6.5mm}.model svg{width:115mm}}@media print{h2{font-size:15pt;margin:0 0 1mm}.model svg{width:92mm}.model table{font-size:8.5pt}.model td,.model th{padding:.6mm 1.5mm}.task-row{margin:1.6mm 0}.write{height:6.2mm}}</style></head>
+<body><main><header><a href="index.html">전기기능사 필기 홈</a><p>전기기능사 필기 · 집중 수업 4~6차시 · 학기 편성 7~12주</p><h1>기기와 설비 사례의 선택 근거 찾기</h1><p>가상 배수 펌프장의 기기와 보호장치를 읽고, 무엇을 무엇으로 바꾸는지와 어떤 조건에서 고르는지를 나누어 설명하세요. 틀린 보기는 어느 조건이 달라져야 맞는지 적습니다.</p><p class="screen">기존 수업 슬라이드의 「플레밍의 두 손」·「변압기의 권수비」·「과전류차단기와 누전차단기」 장과 함께 쓰세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>7주 · 4차시</small><h3>전동기와 발전기는 변환 방향이 반대</h3><p>전동기는 전기에너지를 받아 축을 돌리는 기계에너지로 바꾸고, 발전기는 축을 돌리는 기계에너지를 받아 전기에너지로 바꿉니다. 직류기는 계자·전기자·정류자로 구조가 같아서 무엇이 들어가고 무엇이 나오는지로 구별합니다. 힘의 방향은 플레밍의 왼손(전동기), 기전력의 방향은 오른손(발전기) 법칙으로 찾습니다.</p><p><b>자전거 바퀴로 전조등을 켜는 장치에는 어떤 에너지가 들어가고 어떤 에너지가 나올까요?</b></p></article>
+<article class="slide" hidden><small>8주 · 4차시</small><h3>변압기 명판과 권수비</h3><p>명판에는 정격용량(kVA)·1차 전압·2차 전압·주파수가 적힙니다. 권수비 a = N₁/N₂ = V₁/V₂ = I₂/I₁입니다. 6,600 V를 220 V로 낮추는 변압기는 a = 30이고, 2차 전류가 1차의 30배입니다. 단상 변압기의 정격전류는 정격용량 ÷ 그쪽 전압이므로 3 kVA·200 V 쪽은 15 A입니다.</p><p><b>전압을 낮추는 변압기에서 전류가 큰 쪽은 1차와 2차 중 어디일까요?</b></p></article>
+<article class="slide" hidden><small>9주 · 5차시</small><h3>부하 조건으로 직류 전동기 고르기</h3><p>직권전동기는 계자와 전기자가 직렬이라 기동 토크가 크고, 부하가 줄면 속도가 크게 오릅니다. 그래서 전동차·크레인처럼 출발할 때 큰 힘이 필요한 곳에 쓰지만, 무부하가 되면 위험 속도에 이르므로 벨트 운전을 하지 않습니다. 분권전동기는 계자와 전기자가 병렬이라 부하가 변해도 속도가 거의 일정합니다(정속도).</p><p><b>부하가 갑자기 사라질 수 있는 연결 방식이라면 어떤 특성을 피해야 할까요?</b></p></article>
+<article class="slide" hidden><small>10주 · 5차시</small><h3>이상 현상과 보호장치</h3><p>과전류차단기(MCCB)는 과부하·단락으로 커진 전류를 끊어 전선과 기기를 보호합니다. 누전차단기(ELB)는 들어간 전류와 나온 전류의 차이(누설 전류)를 감지해 사람을 보호합니다. 열동계전기(THR)는 전동기 과부하 전류의 열로 바이메탈이 휘어 접점을 엽니다. 피뢰기(LA)는 낙뢰 같은 이상전압을 대지로 흘려 기기를 지킵니다.</p><p><b>전류의 크기는 정상인데 기기 외함에서 감전이 일어난다면 어느 장치가 감지할까요?</b></p></article>
+<article class="slide" hidden><small>11주 · 6차시</small><h3>틀린 보기를 맞는 문장으로 고치기</h3><p>틀린 보기에서 달라진 곳 하나를 찾습니다. 대상(1차·2차, 직권·분권), 크기(배수), 방향(증가·감소), 조건(부하·장소) 중 무엇이 바뀌었는지 표시하고 그 부분만 고칩니다. 예를 들어 「a = 10이면 2차 전압이 10배」는 크기가 틀렸으므로 「2차 전압은 1/10배」로 고치고 a = V₁/V₂로 다시 확인합니다.</p><p><b>틀린 보기를 고칠 때 바꿀 곳이 여러 군데라면 원래 문항의 원리는 그대로일까요?</b></p></article>
+<article class="slide" hidden><small>12주 · 6차시</small><h3>기능과 계산·판단 조건을 나누어 설명하기</h3><p>사례 속 기기마다 ① 기능(무엇을 무엇으로 바꾸거나 무엇을 막는가)과 ② 계산·판단 조건(명판 값, 감지하는 현상, 부하의 성질)을 따로 적습니다. 선택 이유는 「조건 → 기기 특성 → 결론」 순서로 씁니다. 예: 낙뢰가 잦은 인입구 → 이상전압을 대지로 흘리는 장치가 필요 → 피뢰기를 둔다.</p><p><b>기능만 적고 조건을 빼면 다른 사례에서도 같은 선택이 맞는지 알 수 있을까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다. 같은 원리를 학습지의 다른 사례에 적용합니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="전기를 넣어 축을 돌리는 전동기이므로 힘의 방향은 플레밍의 왼손 법칙으로 찾습니다."><small>7주 · 기기별 에너지 변환</small><p><b>전기를 넣어 컨베이어를 돌리는 장치에서 힘의 방향을 정하는 법칙은?</b></p><button type="button">플레밍의 오른손 법칙</button><button type="button">플레밍의 왼손 법칙</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="a = V₁/V₂ = 3,300/110 = 30입니다. 1차 권수가 2차의 30배입니다."><small>8주 · 명판·권수비</small><p><b>명판이 1차 3,300 V, 2차 110 V인 변압기의 권수비는?</b></p><button type="button">30</button><button type="button">1/30</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="직권전동기는 기동 토크가 크고 속도가 부하에 따라 변해도 되는 전동차에 알맞습니다."><small>9주 · 부하 조건별 비교</small><p><b>출발할 때 큰 힘이 필요하고 속도가 변해도 되는 전동차에 알맞은 직류 전동기는?</b></p><button type="button">분권전동기</button><button type="button">직권전동기</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="열동계전기는 과부하 전류의 열로 바이메탈이 휘어 접점을 엽니다. 피뢰기는 이상전압을 다룹니다."><small>10주 · 보호장치 역할</small><p><b>전동기가 오래 과부하로 돌아 권선이 뜨거워질 때 바이메탈로 동작하는 장치는?</b></p><button type="button">열동계전기(THR)</button><button type="button">피뢰기(LA)</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="Y로 기동하면 기동전류와 기동 토크가 모두 전전압 기동의 1/3배입니다. 순서(Y로 시작해 Δ로 전환)는 맞습니다."><small>11주 · 오답 보기 정정</small><p><b>「Y-Δ 기동에서 기동전류는 전전압 기동의 1/√3배이다」를 맞게 고친 것은?</b></p><button type="button">기동전류는 1/3배이다</button><button type="button">Δ로 기동하고 Y로 바꾼다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="단락 전류는 과전류차단기가 끊습니다. 누전차단기는 들어간 전류와 나온 전류의 차이를 감지합니다."><small>12주 · 기능과 조건 설명</small><p><b>「누전차단기는 전선의 단락 전류를 끊으려고 단다」를 기능과 조건으로 고친 것은?</b></p><button type="button">누전차단기는 이상전압을 대지로 흘린다</button><button type="button">누전차단기는 누설 전류를 감지해 사람을 보호한다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>기기와 설비 선택 근거 학습지</h2><p class="paper">전기기능사 필기 4~6차시 · 7~12주　반 ______　번호 ______　이름 ____________</p><div class="model"><svg viewBox="0 8 430 102" role="img" aria-labelledby="pumptitle pumpdesc"><title id="pumptitle">가상 배수 펌프장의 단선 구성</title><desc id="pumpdesc">3상 220V 전원에서 1 과전류차단기, 2 누전차단기, 3 전자접촉기와 열동계전기를 차례로 지나 전동기 M이 펌프를 돌린다. 2 다음에서 갈라진 선이 4 제어용 변압기를 지나 제어 회로로 간다.</desc><g fill="none" stroke="#1d4350" stroke-width="2"><path d="M8 44h22m66 0h20m58 0h20m86 0h20m36 0h24"/><rect x="30" y="30" width="66" height="28"/><rect x="116" y="30" width="58" height="28"/><rect x="194" y="30" width="86" height="28"/><circle cx="318" cy="44" r="18"/><rect x="360" y="30" width="60" height="28"/><path d="M184 44v44h14m78 0h20"/><rect x="198" y="74" width="78" height="28"/></g><g fill="#153546" font-size="12" text-anchor="middle"><text x="63" y="48">① MCCB</text><text x="145" y="48">② ELB</text><text x="237" y="48">③ MC·THR</text><text x="318" y="48">M</text><text x="390" y="48">펌프</text><text x="237" y="92">④ 변압기</text><text x="300" y="92" text-anchor="start">제어 회로</text><text x="8" y="24" text-anchor="start">3상 220 V</text></g></svg>
+<table><thead><tr><th>기호</th><th>장치·기록</th><th>사례 조건</th></tr></thead><tbody><tr><td>㉠</td><td>배수 펌프 전동기</td><td>3상 220 V 전원을 받아 펌프 축을 돌린다.</td></tr><tr><td>㉡</td><td>비상 발전기</td><td>정전 때 디젤 엔진이 축을 돌려 펌프장에 전원을 보낸다.</td></tr><tr><td>㉢</td><td>천장 크레인 권상</td><td>무거운 펌프를 매단 채 출발하며 하중이 수시로 바뀐다.</td></tr><tr><td>㉣</td><td>환기 송풍기</td><td>벨트로 연결되어 있고, 벨트가 벗겨지면 부하가 사라진다.</td></tr><tr><td>④</td><td>제어용 변압기 명판</td><td>단상 2.2 kVA · 1차 220 V · 2차 110 V · 60 Hz · 1차 권수 440회</td></tr></tbody></table></div>
+<div class="task-row"><b>7주 · 기기별 에너지 변환표</b><p>표의 ㉠과 ㉡ 각각에 들어가는 에너지와 나오는 에너지를 적고, 둘의 방향을 찾는 플레밍 법칙(왼손·오른손)을 짝지으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>8주 · 명판·권수비 해석 메모</b><p>④의 명판으로 권수비와 2차 권수를 구하고, 1차·2차 정격전류를 계산해 a = I₂/I₁과 맞는지 대조하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>9주 · 부하 조건별 기기 비교표</b><p>㉢과 ㉣에 직류 직권전동기와 분권전동기 중 어느 쪽이 알맞은지 고르고, 부하 조건과 속도 특성을 근거로 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>10주 · 보호장치 역할 카드</b><p>㉠이 오래 과부하로 돌 때, 펌프 외함으로 전류가 샐 때, 배선이 단락될 때 먼저 동작할 장치를 그림의 ①~③에서 고르고 감지하는 현상을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>11주 · 오답 보기 조건 정정표</b><p>보기 「권수비 a = 5인 변압기의 2차 전류는 1차의 1/5배이다」와 「직권전동기는 부하가 줄어도 속도가 거의 일정해 벨트 운전에 알맞다」에서 틀린 조건을 표시하고 맞는 문장으로 고치세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>12주 · 기기 비교표와 오답 설명</b><p>표에서 기기 하나와 보호장치 하나를 골라 기능과 계산·판단 조건을 나누어 적고, 「④의 2차 권수가 1차보다 많아야 110 V가 나온다」가 틀린 까닭과 고친 문장을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 기기와 설비 선택 근거</h2><a href="#worksheet">펌프장 그림과 사례 표 다시 보기</a><form id="answer" data-tool="devicechoice" data-task="전기기능사 필기 4~6차시 · 기기와 설비 사례의 선택 근거"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>7주 · 기기별 에너지 변환표<textarea name="part1" placeholder="표의 ㉠과 ㉡ 각각에 들어가는 에너지와 나오는 에너지를 적고, 둘의 방향을 찾는 플레밍 법칙(왼손·오른손)을 짝지으세요." maxlength="600" required></textarea></label>
+<label>8주 · 명판·권수비 해석 메모<textarea name="part2" placeholder="④의 명판으로 권수비와 2차 권수를 구하고, 1차·2차 정격전류를 계산해 a = I₂/I₁과 맞는지 대조하세요." maxlength="600" required></textarea></label>
+<label>9주 · 부하 조건별 기기 비교표<textarea name="part3" placeholder="㉢과 ㉣에 직류 직권전동기와 분권전동기 중 어느 쪽이 알맞은지 고르고, 부하 조건과 속도 특성을 근거로 쓰세요." maxlength="600" required></textarea></label>
+<label>10주 · 보호장치 역할 카드<textarea name="part4" placeholder="㉠이 오래 과부하로 돌 때, 펌프 외함으로 전류가 샐 때, 배선이 단락될 때 먼저 동작할 장치를 그림의 ①~③에서 고르고 감지하는 현상을 쓰세요." maxlength="600" required></textarea></label>
+<label>11주 · 오답 보기 조건 정정표<textarea name="part5" placeholder="두 보기(권수비 a = 5의 2차 전류, 직권전동기의 벨트 운전)에서 틀린 조건을 표시하고 맞는 문장으로 고치세요." maxlength="600" required></textarea></label>
+<label>12주 · 기기 비교표와 오답 설명<textarea name="part6" placeholder="기기 하나와 보호장치 하나의 기능과 계산·판단 조건을 나누어 적고, 「④의 2차 권수가 1차보다 많아야 110 V가 나온다」가 틀린 까닭과 고친 문장을 쓰세요." maxlength="600" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="앞뒤 모듈"><a href="circuit-units.html">← 1~3차시 · 회로 조건과 단위 검산</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
