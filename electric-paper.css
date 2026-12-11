@@ -29,6 +29,8 @@
   @media (max-width: 520px) {
     .study-data { padding: .25em; }
     .study-data table { font-size: .93rem; }
-    .study-data th, .study-data td { padding: .24em; }
+    .study-data th, .study-data td { padding: .24em; word-break: keep-all; }
+    .study-data th { overflow-wrap: normal; }
+    .weekly-guide h4 + .study-data thead th:last-child { min-width: 4.9em; }
   }
 }
