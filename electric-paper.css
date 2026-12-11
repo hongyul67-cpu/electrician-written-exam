@@ -1,0 +1,17 @@
+@media print {
+  #worksheet { font: 11pt/1.38 "Malgun Gothic", sans-serif; }
+  #worksheet h2 { margin: 0 0 2mm; font-size: 16pt; }
+  #worksheet .second { break-before: page; }
+  #worksheet .model, #worksheet .paper, #worksheet .task-row p { font-size: 11pt; }
+  #worksheet .model svg { width: 156mm; max-width: 100%; }
+  #worksheet .model table { font-size: 10.5pt; margin: 1mm 0; }
+  #worksheet .model th, #worksheet .model td { padding: .8mm; height: 8.5mm; }
+  #worksheet .model:has(table) svg { width: 140mm; }
+  #worksheet .write { height: 8.8mm; border-bottom: .22mm solid #77818a; }
+  #worksheet .task-row { margin: 4mm 0 0; }
+  #worksheet .line { min-height: 19mm; }
+  #worksheet > table td { height: 14mm; }
+}
+@media screen {
+  .second { margin-top: 1.8rem; }
+}
