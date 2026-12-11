@@ -292,6 +292,7 @@ span.gi-veil{display:inline-block}
       <div class="sub">CBT 복원 기출로 실전처럼 · 해설·오답노트 포함</div>
     </div>
   </header>
+  <template id="paperTemplate"><details id="powerResources" style="margin:1rem 0;padding:.8em 1em;background:#fff;border:1px solid #cedadc;border-radius:.8em;color:#173749"><summary style="cursor:pointer;font-weight:700">주차별 유인물과 보충지</summary><p style="display:flex;gap:.9em;flex-wrap:wrap"><b>회로와 단위</b><a href="handout/w01.html">1주</a><a href="handout/w02.html">2주</a><a href="handout/w03.html">3주</a><a href="handout/w04.html">4주</a><a href="handout/w05.html">5주</a><a href="handout/w06.html">6주</a><a href="handout/m1-plus.html">보충지 1</a></p><p style="display:flex;gap:.9em;flex-wrap:wrap"><b>기기와 설비</b><a href="handout/w07.html">7주</a><a href="handout/w08.html">8주</a><a href="handout/w09.html">9주</a><a href="handout/w10.html">10주</a><a href="handout/w11.html">11주</a><a href="handout/w12.html">12주</a><a href="handout/m2-plus.html">보충지 2</a></p><p style="display:flex;gap:.9em;flex-wrap:wrap"><b>재시험</b><a href="handout/w13.html">13주</a><a href="handout/w14.html">14주</a><a href="handout/w15.html">15주</a><a href="handout/w16.html">16주</a><a href="handout/w17.html">17주</a><a href="handout/m3-plus.html">보충지 3</a></p></details></template>
   <div id="app"></div>
   <p style="text-align:center"><a href="circuit-units.html">1~3차시 · 회로 조건과 단위 검산 수업 및 파일 과제</a> · <a href="device-choice.html">4~6차시 · 기기와 설비 사례의 선택 근거 수업 및 파일 과제</a> · <a href="weakness-retest.html">7~8차시 · 취약 영역 진단과 조건 변경 재풀이</a></p>
   <div style="text-align:center;margin-top:12px">
@@ -2291,5 +2292,20 @@ window.__bootExam=function(){
   };
 })();
 </script>
+<script>
+/* 시험 첫 화면이 기존 본문을 감추거나 다시 그려도 수업 자료를 같은 자리에 둔다. */
+function mountPapers() {
+  const home = document.querySelector('#ch-root .ch-main');
+  if (!home) return;
+  if (!home.querySelector('#powerResources')) {
+    home.prepend(document.querySelector('#paperTemplate').content.cloneNode(true));
+  }
+  const box = document.querySelector('.lbox');
+  if (box && !home.contains(box)) home.prepend(box);
+}
+new MutationObserver(mountPapers).observe(document.body, {childList:true, subtree:true});
+mountPapers();
+</script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
 </body>
 </html>

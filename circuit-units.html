@@ -2,18 +2,90 @@
 @page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.evidence-options,.screen{display:none!important}.paper{display:block}.evidence[hidden]{display:block!important}h2{font-size:18pt}.model,.task-row,.evidence{break-inside:avoid}.model,.evidence{font-size:10pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:85mm}.model table{font-size:9pt}.evidence{border:1px solid #888}.task-row{margin:2mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
 .quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}@media print{.task-row{margin:2.3mm 0}.write{height:6.5mm}.model svg{width:115mm}}</style><link rel="stylesheet" href="electric-paper.css"></head>
 <body><main><header><a href="index.html">전기기능사 필기 홈</a><p>전기기능사 필기 · 집중 수업 1~3차시 · 학기 편성 1~6주</p><h1>회로 조건과 단위 검산</h1><p>가상 검사기의 직류 저항 회로를 읽고, 값을 구한 뒤 다른 계산으로 확인하세요. 모든 계산은 이상적인 저항과 일정한 직류 전원을 가정합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 계산 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
-<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>회로량과 미지수</h3><p>전압 U는 두 지점 사이의 전위차로 단위는 볼트(V), 전류 I는 흐르는 전하의 양을 시간으로 나눈 값으로 단위는 암페어(A), 저항 R의 단위는 옴(Ω)입니다. 표에서 숫자와 단위를 함께 읽고 물음표 한 개를 고릅니다.</p><p><b>전압과 저항이 주어지면 어떤 양을 구할 수 있을까요?</b></p></article>
-<article class="slide" hidden><small>2주 · 1차시</small><h3>단위를 바꿔 같은 값인지 확인하기</h3><p>1 A = 1,000 mA이고 1 kΩ = 1,000 Ω입니다. 계산 전에 기준 단위를 맞추고, 결과를 원래 단위로 다시 바꾸어 소수점의 위치를 확인하세요.</p><p><b>한 값이 1,000배 커 보일 때 단위도 함께 바뀌었나요?</b></p></article>
-<article class="slide" hidden><small>3주 · 2차시</small><h3>옴의 법칙으로 구하고 역산하기</h3><p>이상적인 저항에서 U = I×R입니다. 미지수가 전류이면 I=U/R를 쓰고, 구한 전류와 저항을 곱해 처음 전압이 나오는지 역산합니다. 예를 들어 6 V와 200 Ω이면 0.030 A이고 다시 곱하면 6 V입니다.</p><p><b>전류의 결과를 mA로 표시한 채 저항 Ω과 곱해도 전압 V를 바로 얻을까요?</b></p></article>
-<article class="slide" hidden><small>4주 · 2차시</small><h3>직렬 회로는 전류 한 줄</h3><p>직렬로 연결한 저항에는 같은 전류가 흐릅니다. 저항을 더해 전체 전류를 구한 뒤 각 저항에서 U=IR를 쓰세요. 두 전압 강하를 더하면 공급 전압과 맞아야 합니다.</p><p><b>전류가 같을 때 큰 저항과 작은 저항 중 어느 쪽에 더 큰 전압이 걸릴까요?</b></p></article>
-<article class="slide" hidden><small>5주 · 3차시</small><h3>병렬 회로는 양단 전압 공통</h3><p>같은 두 지점에 연결한 가지는 양단 전압이 같습니다. 각 가지의 전압을 그 가지 저항으로 나누세요. 전원에서 공급한 전체 전류는 갈라진 가지 전류의 합입니다.</p><p><b>저항이 서로 다른 두 가지의 전류도 같을까요?</b></p></article>
-<article class="slide" hidden><small>6주 · 3차시</small><h3>전력과 전기에너지</h3><p>전력 P=UI는 에너지를 사용하는 빠르기이며 단위는 와트(W)입니다. 일정한 전력을 사용한 전기에너지는 E=Pt입니다. 시간을 시간(h)으로 넣으면 Wh, 초(s)로 넣으면 J입니다. 1 Wh=3,600 J입니다.</p><p><b>소비 전력이 같고 사용 시간만 두 배가 되면 무엇이 두 배가 될까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
-<section id="practice"><h2>주차별 계산 연습</h2><p>한 문항씩 풀어 보세요. 선택한 뒤 풀이를 확인하고 다른 값이 주어진 학습지에 적용합니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="전압과 전류가 주어진 값이므로 미지수는 저항 R(Ω)입니다."><small>1주 · 회로량 판독</small><p><b>새 기록에 6 V와 30 mA가 있고 저항을 물었습니다. 구할 양의 기호와 단위는?</b></p><button type="button">R, Ω</button><button type="button">I, A</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="0.015×1,000=15 mA, 1.5×1,000=1,500 Ω입니다."><small>2주 · 단위 환산과 검산</small><p><b>0.015 A와 1.5 kΩ를 바르게 바꾼 짝은?</b></p><button type="button">0.15 mA와 150 Ω</button><button type="button">15 mA와 1,500 Ω</button><p role="status"></p></div>
-<div class="quick" data-correct="0" data-explanation="9/300=0.03 A=30 mA이고 0.03×300=9 V입니다."><small>3주 · 단일 저항의 전류</small><p><b>9 V가 걸린 300 Ω 저항에 흐르는 전류는?</b></p><button type="button">30 mA</button><button type="button">3 mA</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="같은 0.03 A가 흐르므로 3 V와 6 V이고 합은 9 V입니다."><small>4주 · 직렬 전압표</small><p><b>9 V에 100 Ω과 200 Ω을 직렬로 이었습니다. 각 전압 강하의 순서는?</b></p><button type="button">6 V와 3 V</button><button type="button">3 V와 6 V</button><p role="status"></p></div>
-<div class="quick" data-correct="0" data-explanation="각 가지가 30 mA와 20 mA여서 합은 50 mA입니다."><small>5주 · 병렬 가지전류표</small><p><b>6 V에 200 Ω과 300 Ω이 병렬입니다. 전체 전류는?</b></p><button type="button">50 mA</button><button type="button">12 mA</button><p role="status"></p></div>
-<div class="quick" data-correct="1" data-explanation="15분은 0.25 h이므로 8 W×0.25 h=2 Wh입니다."><small>6주 · 전력·전기에너지 검산</small><p><b>8 W의 부하를 15분 사용했습니다. 사용한 에너지는?</b></p><button type="button">120 Wh</button><button type="button">2 Wh</button><p role="status"></p></div></div></section>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>회로량과 미지수</h3><p>전압 U는 두 지점 사이의 전위차로 단위는 볼트(V), 전류 I는 흐르는 전하의 양을 시간으로 나눈 값으로 단위는 암페어(A), 저항 R의 단위는 옴(Ω)입니다. 표에서 숫자와 단위를 함께 읽고 물음표 한 개를 고릅니다.</p><p><b>전압과 저항이 주어지면 어떤 양을 구할 수 있을까요?</b></p><aside class="weekly-guide" data-week="1">
+<nav aria-label="1주 활동">
+  <a href="handout/w01.html" target="_blank" rel="noopener">1주 유인물 · 회로량 판독 카드</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-1">1주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「옴의 법칙」</p>
+<div class="study-data"><p class="hd-cap">자료 1 · 등가 저항을 하나로 나타낸 검사기 기록</p><table><thead><tr><th>기록</th><th>주어진 두 값</th><th>구할 양</th></tr></thead><tbody><tr><th>가 · 램프</th><td>전압 6 V, 전류 0.03 A</td><td>저항</td></tr><tr><th>나 · 센서</th><td>전류 0.02 A, 저항 300 Ω</td><td>전압</td></tr><tr><th>다 · 표시부</th><td>전압 12 V, 저항 0.60 kΩ</td><td>전류</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 예비 검사기에서 아는 양과 구할 양을 가릅니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>9 V, 3 Ω에서 전류 묻기</th><td>U=9 V, R=3 Ω</td><td>I=? A</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　기호 I와 단위 A를 어느 자리에 쓰면 둘을 구별할 수 있나요?</p>
+<p>유인물 7번 → <a href="#response-1">파일 과제 1번 회로량 판독</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>단위를 바꿔 같은 값인지 확인하기</h3><p>1 A = 1,000 mA이고 1 kΩ = 1,000 Ω입니다. 계산 전에 기준 단위를 맞추고, 결과를 원래 단위로 다시 바꾸어 소수점의 위치를 확인하세요.</p><p><b>한 값이 1,000배 커 보일 때 단위도 함께 바뀌었나요?</b></p><aside class="weekly-guide" data-week="2">
+<nav aria-label="2주 활동">
+  <a href="handout/w02.html" target="_blank" rel="noopener">2주 유인물 · 단위 환산 검산표</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-2">2주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「옴의 법칙」</p>
+<div class="study-data"><p class="hd-cap">자료 2 · 계기 눈금과 부품 띠의 단위 맞추기</p><table><thead><tr><th>표시</th><th>접두어가 붙은 값</th><th>바꿀 단위</th></tr></thead><tbody><tr><th>가 · 계기</th><td>80 mA</td><td>A</td></tr><tr><th>나 · 저항</th><td>0.47 kΩ</td><td>Ω</td></tr><tr><th>다 · 점검표</th><td>25 mA, 1.2 kΩ</td><td>A, Ω</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 양방향 환산으로 소수점 위치를 검산합니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>35 mA</th><td>35÷1,000=0.035 A</td><td>0.035×1,000=35 mA</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　접두어를 뗐는데 두 숫자가 서로 반대 방향으로 바뀐 까닭은 무엇인가요?</p>
+<p>유인물 7번 → <a href="#response-2">파일 과제 2번 단위 환산과 검산</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>3주 · 2차시</small><h3>옴의 법칙으로 구하고 역산하기</h3><p>이상적인 저항에서 U = I×R입니다. 미지수가 전류이면 I=U/R를 쓰고, 구한 전류와 저항을 곱해 처음 전압이 나오는지 역산합니다. 예를 들어 6 V와 200 Ω이면 0.030 A이고 다시 곱하면 6 V입니다.</p><p><b>전류의 결과를 mA로 표시한 채 저항 Ω과 곱해도 전압 V를 바로 얻을까요?</b></p><aside class="weekly-guide" data-week="3">
+<nav aria-label="3주 활동">
+  <a href="handout/w03.html" target="_blank" rel="noopener">3주 유인물 · 옴의 법칙 계산 풀이</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-3">3주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「옴의 법칙」</p>
+<div class="study-data"><p class="hd-cap">자료 3 · 단일 저항이 연결된 직류 시험대</p><table><thead><tr><th>시험</th><th>전압 U</th><th>저항 R</th></tr></thead><tbody><tr><th>가</th><td>6 V</td><td>300 Ω</td></tr><tr><th>나</th><td>12 V</td><td>0.40 kΩ</td></tr><tr><th>다</th><td>24 V</td><td>1.2 kΩ</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 전류를 구하고 곱하여 전압을 복원합니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>10 V, 500 Ω</th><td>10÷500=0.020 A</td><td>0.020×500=10 V</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　mA로 읽은 수를 Ω과 곱하면 결과의 단위는 V일까요, mV일까요?</p>
+<p>유인물 7번 → <a href="#response-3">파일 과제 3번 단일 저항의 전류</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>4주 · 2차시</small><h3>직렬 회로는 전류 한 줄</h3><p>직렬로 연결한 저항에는 같은 전류가 흐릅니다. 저항을 더해 전체 전류를 구한 뒤 각 저항에서 U=IR를 쓰세요. 두 전압 강하를 더하면 공급 전압과 맞아야 합니다.</p><p><b>전류가 같을 때 큰 저항과 작은 저항 중 어느 쪽에 더 큰 전압이 걸릴까요?</b></p><aside class="weekly-guide" data-week="4">
+<nav aria-label="4주 활동">
+  <a href="handout/w04.html" target="_blank" rel="noopener">4주 유인물 · 직렬 회로 전압표</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-4">4주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「직렬과 병렬」</p>
+<div class="study-data"><p class="hd-cap">자료 4 · 갈림길이 없는 직렬 회로 · 전원 (+) → R₁ → R₂ → (−)</p><table><thead><tr><th>회로</th><th>전원</th><th>R₁</th><th>R₂</th></tr></thead><tbody><tr><th>가</th><td>8 V</td><td>100 Ω</td><td>300 Ω</td></tr><tr><th>나</th><td>15 V</td><td>200 Ω</td><td>300 Ω</td></tr><tr><th>S</th><td>12 V</td><td>100 Ω</td><td>200 Ω</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 전압 강하 두 개를 더해 전원과 맞춥니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>6 V, 50 Ω과 100 Ω</th><td>6÷150=0.04 A, 0.04×50=2 V, 0.04×100=4 V</td><td>2 V+4 V=6 V</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　같은 전류가 흐르는 두 저항에서 전압이 다른 까닭을 어떻게 설명할까요?</p>
+<p>유인물 7번 → <a href="#response-4">파일 과제 4번 직렬 전압표</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>5주 · 3차시</small><h3>병렬 회로는 양단 전압 공통</h3><p>같은 두 지점에 연결한 가지는 양단 전압이 같습니다. 각 가지의 전압을 그 가지 저항으로 나누세요. 전원에서 공급한 전체 전류는 갈라진 가지 전류의 합입니다.</p><p><b>저항이 서로 다른 두 가지의 전류도 같을까요?</b></p><aside class="weekly-guide" data-week="5">
+<nav aria-label="5주 활동">
+  <a href="handout/w05.html" target="_blank" rel="noopener">5주 유인물 · 병렬 회로 풀이표</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-5">5주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「키르히호프 법칙」</p>
+<div class="study-data"><p class="hd-cap">자료 5 · 두 가지가 같은 두 단자에 연결된 직류 병렬 회로</p><table><thead><tr><th>회로</th><th>양단 전압</th><th>가지 1</th><th>가지 2</th></tr></thead><tbody><tr><th>가</th><td>6 V</td><td>200 Ω</td><td>300 Ω</td></tr><tr><th>나</th><td>10 V</td><td>500 Ω</td><td>500 Ω</td></tr><tr><th>P</th><td>12 V</td><td>300 Ω</td><td>600 Ω</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 가지마다 같은 전압을 넣고 두 전류를 더합니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>8 V, 200 Ω과 800 Ω</th><td>8÷200=0.04 A, 8÷800=0.01 A</td><td>전체 50 mA</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　직렬 회로와 병렬 회로에서 합으로 확인하는 양은 각각 무엇인가요?</p>
+<p>유인물 7번 → <a href="#response-5">파일 과제 5번 병렬 가지전류표</a>. 유인물을 모아 두세요.</p>
+</aside></article>
+<article class="slide" hidden><small>6주 · 3차시</small><h3>전력과 전기에너지</h3><p>전력 P=UI는 에너지를 사용하는 빠르기이며 단위는 와트(W)입니다. 일정한 전력을 사용한 전기에너지는 E=Pt입니다. 시간을 시간(h)으로 넣으면 Wh, 초(s)로 넣으면 J입니다. 1 Wh=3,600 J입니다.</p><p><b>소비 전력이 같고 사용 시간만 두 배가 되면 무엇이 두 배가 될까요?</b></p><aside class="weekly-guide" data-week="6">
+<nav aria-label="6주 활동">
+  <a href="handout/w06.html" target="_blank" rel="noopener">6주 유인물 · 전력·전기에너지 검산 풀이</a>
+  <a href="handout/m1-plus.html" target="_blank" rel="noopener">쉬운 단계와 심화</a>
+  <a href="#quick-6">6주 연습</a>
+</nav>
+<p>과목 홈 → 코드 없이 이론만 보기 → 수업 슬라이드 열기 → 전기이론 → 「줄의 법칙과 전력량」</p>
+<div class="study-data"><p class="hd-cap">자료 6 · 전력이 일정한 직류 표시부 운전일지</p><table><thead><tr><th>부하</th><th>전압</th><th>전류</th><th>시간</th></tr></thead><tbody><tr><th>가</th><td>12 V</td><td>0.5 A</td><td>30분</td></tr><tr><th>나</th><td>10 V</td><td>0.2 A</td><td>15분</td></tr><tr><th>다</th><td>24 V</td><td>0.25 A</td><td>10분</td></tr></tbody></table></div>
+<h4>유인물 4번 시범 · 같은 에너지를 두 단위로 대조합니다.</h4>
+<div class="study-data"><table><thead><tr><th>시범 조건</th><th>풀이 과정</th><th>검산·판단</th></tr></thead><tbody><tr><th>4 W를 30분 사용</th><td>4×0.5=2 Wh</td><td>4×1,800=7,200 J</td></tr></tbody></table></div>
+<p><b>짝에게 묻기</b>　전력에 10을 바로 곱하면 왜 Wh가 나오지 않을까요?</p>
+<p>유인물 7번 → <a href="#response-6">파일 과제 6번 전력·전기에너지 검산</a>. 이번 모듈의 답을 파일로 제출하세요.</p>
+</aside></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 계산 연습</h2><p>한 문항씩 풀어 보세요. 선택한 뒤 풀이를 확인하고 다른 값이 주어진 학습지에 적용합니다.</p><div class="practice-grid"><div class="quick" id="quick-1" data-correct="0" data-explanation="전압과 전류가 주어진 값이므로 미지수는 저항 R(Ω)입니다."><small>1주 · 회로량 판독</small><p><b>새 기록에 6 V와 30 mA가 있고 저항을 물었습니다. 구할 양의 기호와 단위는?</b></p><button type="button">R, Ω</button><button type="button">I, A</button><p role="status"></p></div>
+<div class="quick" id="quick-2" data-correct="1" data-explanation="0.015×1,000=15 mA, 1.5×1,000=1,500 Ω입니다."><small>2주 · 단위 환산과 검산</small><p><b>0.015 A와 1.5 kΩ를 바르게 바꾼 짝은?</b></p><button type="button">0.15 mA와 150 Ω</button><button type="button">15 mA와 1,500 Ω</button><p role="status"></p></div>
+<div class="quick" id="quick-3" data-correct="0" data-explanation="9/300=0.03 A=30 mA이고 0.03×300=9 V입니다."><small>3주 · 단일 저항의 전류</small><p><b>9 V가 걸린 300 Ω 저항에 흐르는 전류는?</b></p><button type="button">30 mA</button><button type="button">3 mA</button><p role="status"></p></div>
+<div class="quick" id="quick-4" data-correct="1" data-explanation="같은 0.03 A가 흐르므로 3 V와 6 V이고 합은 9 V입니다."><small>4주 · 직렬 전압표</small><p><b>9 V에 100 Ω과 200 Ω을 직렬로 이었습니다. 각 전압 강하의 순서는?</b></p><button type="button">6 V와 3 V</button><button type="button">3 V와 6 V</button><p role="status"></p></div>
+<div class="quick" id="quick-5" data-correct="0" data-explanation="각 가지가 30 mA와 20 mA여서 합은 50 mA입니다."><small>5주 · 병렬 가지전류표</small><p><b>6 V에 200 Ω과 300 Ω이 병렬입니다. 전체 전류는?</b></p><button type="button">50 mA</button><button type="button">12 mA</button><p role="status"></p></div>
+<div class="quick" id="quick-6" data-correct="1" data-explanation="15분은 0.25 h이므로 8 W×0.25 h=2 Wh입니다."><small>6주 · 전력·전기에너지 검산</small><p><b>8 W의 부하를 15분 사용했습니다. 사용한 에너지는?</b></p><button type="button">120 Wh</button><button type="button">2 Wh</button><p role="status"></p></div></div></section>
 <section id="worksheet"><h2>회로 조건과 단위 검산 학습지</h2><p class="paper">전기기능사 필기 1~3차시 · 1~6주　반 ______　번호 ______　이름 ____________</p><div class="model"><svg viewBox="0 0 480 110" role="img" aria-labelledby="wiretitle wiredesc"><title id="wiretitle">두 가상 회로의 연결 비교</title><desc id="wiredesc">S에서는 12V 양끝 사이 하나의 경로에 100옴과 200옴이 차례로 연결된다. P에서는 같은 12V 두 단자 사이에 300옴과 600옴이 각 가지에 하나씩 연결된다.</desc><g font-size="14" fill="#193648"><text x="6" y="17">S · 12 V 직렬</text><text x="244" y="17">P · 12 V 병렬</text></g><g fill="none" stroke="#1d4350" stroke-width="2"><path d="M12 59h30m53 0h29m53 0h35"/><rect x="42" y="49" width="53" height="20"/><rect x="124" y="49" width="53" height="20"/><path d="M248 60h30V42h49m60 0h43v37h-43m-60 0h-49V60m152 0h27"/><rect x="327" y="33" width="60" height="18"/><rect x="327" y="70" width="60" height="18"/></g><g fill="#163746"><circle cx="12" cy="59" r="3"/><circle cx="212" cy="59" r="3"/><circle cx="248" cy="60" r="3"/><circle cx="457" cy="60" r="3"/><circle cx="278" cy="60" r="3"/><circle cx="430" cy="60" r="3"/></g><g fill="#153546" font-size="13" text-anchor="middle"><text x="68" y="64">100 Ω</text><text x="151" y="64">200 Ω</text><text x="357" y="47">300 Ω</text><text x="357" y="84">600 Ω</text><text x="12" y="84">+</text><text x="212" y="84">−</text><text x="248" y="84">+</text><text x="457" y="84">−</text></g></svg><p>S·P의 +와 −는 각각 12 V 전원의 양끝입니다. 각 문항의 구한 값에 단위를 붙이고 검산 과정을 남기세요.</p></div>
 <div class="task-row"><b>1주 · 회로량 판독</b><p>표시부 등가 저항에 걸린 전압은 12 V, 저항은 0.60 kΩ입니다. 전류를 묻는 기록입니다. 주어진 두 양과 미지수를 기호·단위와 함께 적으세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>2주 · 단위 환산과 검산</b><p>점검표에 25 mA, 1.2 kΩ가 적혀 있습니다. A와 Ω로 각각 바꾼 뒤 원래 단위로 돌아가는 식을 쓰세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
@@ -23,12 +95,18 @@
 <div class="task-row"><b>6주 · 전력·전기에너지 검산</b><p>저항성 표시부가 24 V, 0.25 A로 10분 작동합니다. 전력(W)과 에너지(Wh·J)를 구하고 시간 환산으로 두 에너지 값을 대조하세요.</p><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div><div class="write"></div></div>
 <p class="paper">모듈 1 제출 전 · 1~6번을 순서대로 점검하세요. 단위와 판단 근거가 빠진 칸에 표시하세요.</p><button id="print" type="button">빈 학습지 A4 인쇄</button></section>
 <section id="assignment"><h2>개인 파일 과제 · 회로 조건과 단위 검산</h2><a href="#worksheet">회로 그림과 조건 다시 보기</a><form id="answer" data-tool="circuitunits" data-task="전기기능사 필기 1~3차시 · 회로 조건과 단위 검산"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<p class="screen answer-note" id="response-1"><a href="handout/w01.html" target="_blank" rel="noopener">1주 유인물 7번</a> → 1번 회로량 판독</p>
 <label>1주 · 회로량 판독<textarea name="part1" placeholder="표시부 등가 저항에 걸린 전압은 12 V, 저항은 0.60 kΩ입니다. 전류를 묻는 기록입니다. 주어진 두 양과 미지수를 기호·단위와 함께 적으세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note" id="response-2"><a href="handout/w02.html" target="_blank" rel="noopener">2주 유인물 7번</a> → 2번 단위 환산과 검산</p>
 <label>2주 · 단위 환산과 검산<textarea name="part2" placeholder="점검표에 25 mA, 1.2 kΩ가 적혀 있습니다. A와 Ω로 각각 바꾼 뒤 원래 단위로 돌아가는 식을 쓰세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note" id="response-3"><a href="handout/w03.html" target="_blank" rel="noopener">3주 유인물 7번</a> → 3번 단일 저항의 전류</p>
 <label>3주 · 단일 저항의 전류<textarea name="part3" placeholder="가상 검사기의 1.2 kΩ 저항에 24 V가 걸립니다. 전류를 A와 mA로 구하고 곱셈으로 원래 전압을 확인하세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note" id="response-4"><a href="handout/w04.html" target="_blank" rel="noopener">4주 유인물 7번</a> → 4번 직렬 전압표</p>
 <label>4주 · 직렬 전압표<textarea name="part4" placeholder="그림 S는 12 V에 100 Ω과 200 Ω이 직렬입니다. 전체 전류, 두 전압 강하 및 합을 기록하세요." maxlength="600" required></textarea></label>
+<p class="screen answer-note" id="response-5"><a href="handout/w05.html" target="_blank" rel="noopener">5주 유인물 7번</a> → 5번 병렬 가지전류표</p>
 <label>5주 · 병렬 가지전류표<textarea name="part5" placeholder="그림 P는 12 V에 300 Ω과 600 Ω이 병렬입니다. 각 가지전류와 전체 전류를 구하고 합으로 검산하세요." maxlength="600" required></textarea></label>
-<label>6주 · 전력·전기에너지 검산<textarea name="part6" placeholder="저항성 표시부가 24 V, 0.25 A로 10분 작동합니다. 전력(W)과 에너지(Wh·J)를 구하고 시간 환산으로 두 에너지 값을 대조하세요." maxlength="600" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section></main><script>'use strict';
+<p class="screen answer-note" id="response-6"><a href="handout/w06.html" target="_blank" rel="noopener">6주 유인물 7번</a> → 6번 전력·전기에너지 검산</p>
+<label>6주 · 전력·전기에너지 검산<textarea name="part6" placeholder="저항성 표시부가 24 V, 0.25 A로 10분 작동합니다. 전력(W)과 에너지(Wh·J)를 구하고 시간 환산으로 두 에너지 값을 대조하세요." maxlength="600" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><details class="screen"><summary>다른 수업에서 적용하기</summary><a style="display:inline-block;margin:.5em .8em .5em 0" href="https://hongyul67-cpu.github.io/links-master/semester/electronics.html">전자 회로</a><a style="display:inline-block;margin:.5em .8em .5em 0" href="https://hongyul67-cpu.github.io/links-master/semester/sequence.html">시퀀스 제어</a><a style="display:inline-block;margin:.5em .8em .5em 0" href="https://hongyul67-cpu.github.io/links-master/semester/renewable-energy.html">신재생에너지</a></details></main><script>'use strict';
 const slides = Array.from(document.querySelectorAll('.slide'));
 const prev = document.querySelector('#prev');
 const next = document.querySelector('#next');
@@ -43,7 +121,8 @@ function showSlide(index) {
 }
 prev.addEventListener('click', () => showSlide(current - 1));
 next.addEventListener('click', () => showSlide(current + 1));
-showSlide(0);
+const requestedWeek = Number(new URLSearchParams(location.search).get('w'));
+showSlide(Number.isInteger(requestedWeek) && requestedWeek >= 1 && requestedWeek <= 6 ? requestedWeek - 1 : 0);
 
 document.querySelectorAll('.quick').forEach(card => {
   const choices = card.querySelectorAll('button');
@@ -88,4 +167,5 @@ form.addEventListener('submit', event => {
   document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 });</script>
 <script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script>
 </body></html>

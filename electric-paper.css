@@ -15,3 +15,20 @@
 @media screen {
   .second { margin-top: 1.8rem; }
 }
+
+@media screen {
+  .weekly-guide { margin-top: 1em; border-top: 1px solid #85a5a9; padding-top: 1em; }
+  .weekly-guide h4 { margin: .85rem 0 .5rem; }
+  .weekly-guide nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .study-data { background: #fff; padding: .55rem; color: #17323c; }
+  .study-data table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .study-data th, .study-data td { padding: .35em .48em; border: 1px solid #9bb4bd; text-align: left; overflow-wrap: anywhere; }
+  .study-data th { background: #f1f6f7; }
+  .quick { padding: .75rem 0; border-top: 1px solid #b8cbd2; }
+  .quick:target, .answer-note:target { background: #edf6fb; padding: .8rem; border-left: 4px solid #347084; }
+  @media (max-width: 520px) {
+    .study-data { padding: .25em; }
+    .study-data table { font-size: .93rem; }
+    .study-data th, .study-data td { padding: .24em; }
+  }
+}
