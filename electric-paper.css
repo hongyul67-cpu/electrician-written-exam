@@ -34,3 +34,9 @@
     .weekly-guide h4 + .study-data thead th:last-child { min-width: 4.9em; }
   }
 }
+
+@media print {
+  body.slide-activity-page #slide-activity-record .elsl { display: block !important; }
+  body.slide-activity-page #slide-activity-record .study-data { overflow: visible; }
+  body.slide-activity-page #slide-activity-record table, body.slide-activity-page #slide-activity-record figure { break-inside: avoid; }
+}

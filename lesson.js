@@ -578,6 +578,20 @@ var LESSON = [
 
 ];
 
+var weekLinks = {"3": [1, 2, 3, 14], "4": [4, 15], "5": [5, 17], "17": [6, 16], "11": [7], "21": [8, 11], "18": [9], "33": [10], "40": [12], "2": [13]};
+LESSON.forEach(function(slide,index){
+  var number = index + 1;
+  slide.materialId = 'electrical-book-' + number;
+  slide.materials = (weekLinks[number] || []).map(function(week){
+    var moduleName = week <= 6 ? '회로·단위 판독' : week <= 12 ? '기기·설비 판단' : '조건 변경 재풀이';
+    var file = week <= 6 ? 'circuit-units' : week <= 12 ? 'device-choice' : 'weakness-retest';
+    return {label:moduleName + ' · ' + week + '주 적용',url:file + '.html?w=' + week + '#slides'};
+  });
+  var neighbour = LESSON[index + 1] && LESSON[index + 1].u === slide.u ? index + 1 : index - 1;
+  if(LESSON[neighbour] && LESSON[neighbour].u === slide.u){
+    slide.materials.push({label:LESSON[neighbour].t, url:'index.html?bp-slide=electrical-book-' + (neighbour + 1)});
+  }
+});
 window.LESSON = LESSON;
 /* 그림은 키로 찾는다 — 먼저 이 도구의 CONCEPTS 에서, 없으면 위 FIG 의 표에서. */
 window.LESSONFIG = figFor;
